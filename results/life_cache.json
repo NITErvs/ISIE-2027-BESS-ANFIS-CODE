@@ -1,0 +1,254 @@
+{
+ "droop_std": {
+  "years": 16.356164383561644,
+  "censored": false,
+  "viol_h_per_year": 699.0565187046343,
+  "lw_h_per_year": 400.70459056536447,
+  "loss_usd_per_year": -4925.99495078371
+ },
+ "droop_tuned_1.01677_0.0261811_1_0.993867_0.0819868_0.94083_0.985766_0.06_0.406074_0.343056": {
+  "years": 22.84931506849315,
+  "censored": false,
+  "viol_h_per_year": 3.3662569944044765,
+  "lw_h_per_year": 263.36944944717027,
+  "loss_usd_per_year": -5612.541643743996
+ },
+ "TLW_s1_145.463892": {
+  "years": 19.232876712328768,
+  "censored": false,
+  "viol_h_per_year": 15.0306861348528,
+  "lw_h_per_year": 264.7158255781389,
+  "loss_usd_per_year": -7106.220286661828
+ },
+ "TLW_s2_143.310746": {
+  "years": 18.82191780821918,
+  "censored": false,
+  "viol_h_per_year": 12.279124211547792,
+  "lw_h_per_year": 261.8436538209101,
+  "loss_usd_per_year": -6815.336267754793
+ },
+ "TLW_s3_145.413932": {
+  "years": 21.041095890410958,
+  "censored": false,
+  "viol_h_per_year": 5.514605034722223,
+  "lw_h_per_year": 267.9959577439185,
+  "loss_usd_per_year": -6301.205279574054
+ },
+ "TLW_s4_148.368404": {
+  "years": 19.80821917808219,
+  "censored": false,
+  "viol_h_per_year": 12.76826878745966,
+  "lw_h_per_year": 268.1668691404065,
+  "loss_usd_per_year": -6662.724556609112
+ },
+ "TLW_s5_146.707516": {
+  "years": 17.671232876712327,
+  "censored": false,
+  "viol_h_per_year": 9.0721834625323,
+  "lw_h_per_year": 260.41743695681504,
+  "loss_usd_per_year": -7391.793375104627
+ },
+ "TLW_s6_142.026006": {
+  "years": 18.575342465753426,
+  "censored": false,
+  "viol_h_per_year": 4.488028515240904,
+  "lw_h_per_year": 261.5188571538208,
+  "loss_usd_per_year": -5285.795906557282
+ },
+ "TLW_s7_142.987705": {
+  "years": 16.931506849315067,
+  "censored": false,
+  "viol_h_per_year": 6.307766990291262,
+  "lw_h_per_year": 259.53958590134863,
+  "loss_usd_per_year": -6185.238035431324
+ },
+ "TLW_s8_142.598458": {
+  "years": 17.095890410958905,
+  "censored": false,
+  "viol_h_per_year": 2.654634081196581,
+  "lw_h_per_year": 258.02873771654924,
+  "loss_usd_per_year": -7189.180605134439
+ },
+ "TLW_s9_145.856361": {
+  "years": 18.164383561643834,
+  "censored": false,
+  "viol_h_per_year": 14.753230266465563,
+  "lw_h_per_year": 259.144120539818,
+  "loss_usd_per_year": -6643.2580958645385
+ },
+ "TLW_s10_147.078092": {
+  "years": 19.643835616438356,
+  "censored": false,
+  "viol_h_per_year": 4.743642491864249,
+  "lw_h_per_year": 264.031360824379,
+  "loss_usd_per_year": -6182.42020889705
+ },
+ "Linear_s1_147.468446": {
+  "years": 16.027397260273972,
+  "censored": false,
+  "viol_h_per_year": 8.680968660968661,
+  "lw_h_per_year": 257.35094536663007,
+  "loss_usd_per_year": -6039.807746795021
+ },
+ "Linear_s2_147.110335": {
+  "years": 16.602739726027398,
+  "censored": false,
+  "viol_h_per_year": 6.204799229922992,
+  "lw_h_per_year": 259.0160136706791,
+  "loss_usd_per_year": -4949.5663110607475
+ },
+ "Linear_s3_145.386664": {
+  "years": 16.767123287671232,
+  "censored": false,
+  "viol_h_per_year": 13.955882352941178,
+  "lw_h_per_year": 260.40865851798924,
+  "loss_usd_per_year": -5951.216349534303
+ },
+ "Linear_s4_145.340839": {
+  "years": 17.095890410958905,
+  "censored": false,
+  "viol_h_per_year": 6.928565705128205,
+  "lw_h_per_year": 261.7652617808934,
+  "loss_usd_per_year": -5948.4152640360735
+ },
+ "Linear_s5_147.766662": {
+  "years": 15.205479452054794,
+  "censored": false,
+  "viol_h_per_year": 8.453093093093093,
+  "lw_h_per_year": 255.7499571172772,
+  "loss_usd_per_year": -7068.173284547578
+ },
+ "Linear_s6_146.037452": {
+  "years": 15.36986301369863,
+  "censored": false,
+  "viol_h_per_year": 3.603371954842543,
+  "lw_h_per_year": 256.2435384643664,
+  "loss_usd_per_year": -7062.409692685274
+ },
+ "Linear_s7_145.116586": {
+  "years": 14.876712328767123,
+  "censored": false,
+  "viol_h_per_year": 6.267065684468999,
+  "lw_h_per_year": 252.17342394371016,
+  "loss_usd_per_year": -7600.9370344562085
+ },
+ "Linear_s8_146.715235": {
+  "years": 17.26027397260274,
+  "censored": false,
+  "viol_h_per_year": 4.900462962962963,
+  "lw_h_per_year": 262.0277874447204,
+  "loss_usd_per_year": -7325.865881671907
+ },
+ "Linear_s9_148.778544": {
+  "years": 15.534246575342467,
+  "censored": false,
+  "viol_h_per_year": 10.819106407995296,
+  "lw_h_per_year": 253.4771650632221,
+  "loss_usd_per_year": -7377.733871806939
+ },
+ "Linear_s10_148.027023": {
+  "years": 15.36986301369863,
+  "censored": false,
+  "viol_h_per_year": 8.230392156862745,
+  "lw_h_per_year": 257.1634648879725,
+  "loss_usd_per_year": -6700.145707911494
+ },
+ "droop_tuned_1.00114_0.01_1_1_0.0642286_1_0.982104_0.0265931_0.454004_0.05": {
+  "years": 12.821917808219178,
+  "censored": false,
+  "viol_h_per_year": 7.855039173789174,
+  "lw_h_per_year": 246.15813722473197,
+  "loss_usd_per_year": -7215.018215757643
+ },
+ "droop_tuned_1.00041_0.032441_1_0.996966_0.0733762_1_0.974167_0.0385825_0.634386_0.134069": {
+  "years": 14.794520547945206,
+  "censored": false,
+  "viol_h_per_year": 0.4945524691358024,
+  "lw_h_per_year": 255.7338888681169,
+  "loss_usd_per_year": -8944.907929944768
+ },
+ "droop_tuned_1.02_0.0575313_1_0.984887_0.01_0.568518_0.964336_0.0195285_0.154638_1": {
+  "years": 11.26027397260274,
+  "censored": false,
+  "viol_h_per_year": 7.672992700729928,
+  "lw_h_per_year": 248.26112557429607,
+  "loss_usd_per_year": -8528.397756943992
+ },
+ "droop_tuned_1.00324_0.0103964_1_0.99346_0.0558566_0.795546_0.978151_0.0407554_0.212066_0.156576": {
+  "years": 19.561643835616437,
+  "censored": false,
+  "viol_h_per_year": 4.001027077497666,
+  "lw_h_per_year": 255.48975412282292,
+  "loss_usd_per_year": -6508.978768421366
+ },
+ "nosoh_s1_169.444437": {
+  "years": 20.136986301369863,
+  "censored": false,
+  "viol_h_per_year": 2.6940476190476192,
+  "lw_h_per_year": 264.7954119781585,
+  "loss_usd_per_year": -6568.954996728053
+ },
+ "nosoh_s2_163.093239": {
+  "years": 21.698630136986303,
+  "censored": false,
+  "viol_h_per_year": 4.875883838383838,
+  "lw_h_per_year": 268.9789144529619,
+  "loss_usd_per_year": -6894.2981729299345
+ },
+ "nosoh_s3_163.856358": {
+  "years": 19.561643835616437,
+  "censored": false,
+  "viol_h_per_year": 3.7224206349206352,
+  "lw_h_per_year": 264.37214642922913,
+  "loss_usd_per_year": -6511.118508235743
+ },
+ "nosoh_s4_162.056112": {
+  "years": 20.958904109589042,
+  "censored": false,
+  "viol_h_per_year": 3.42495642701525,
+  "lw_h_per_year": 267.49778525497027,
+  "loss_usd_per_year": -7311.780287523133
+ },
+ "nosoh_s5_160.026678": {
+  "years": 21.616438356164384,
+  "censored": false,
+  "viol_h_per_year": 9.766487114490918,
+  "lw_h_per_year": 265.78294994942047,
+  "loss_usd_per_year": -6567.587677066093
+ },
+ "nof_s1_156.070447": {
+  "years": 18.575342465753426,
+  "censored": false,
+  "viol_h_per_year": 4.3283185840707965,
+  "lw_h_per_year": 257.4776889447344,
+  "loss_usd_per_year": -5938.207953246695
+ },
+ "nof_s2_161.453692": {
+  "years": 19.068493150684933,
+  "censored": false,
+  "viol_h_per_year": 11.209590517241379,
+  "lw_h_per_year": 262.36084381751897,
+  "loss_usd_per_year": -6299.799364381482
+ },
+ "nof_s3_159.865522": {
+  "years": 17.835616438356166,
+  "censored": false,
+  "viol_h_per_year": 8.88110599078341,
+  "lw_h_per_year": 261.7101985143451,
+  "loss_usd_per_year": -6138.898546392508
+ },
+ "nof_s4_161.4001": {
+  "years": 19.561643835616437,
+  "censored": false,
+  "viol_h_per_year": 10.704621848739498,
+  "lw_h_per_year": 264.3431265731938,
+  "loss_usd_per_year": -6670.816831889515
+ },
+ "nof_s5_166.325178": {
+  "years": 21.45205479452055,
+  "censored": false,
+  "viol_h_per_year": 15.587473392933163,
+  "lw_h_per_year": 268.1836886719627,
+  "loss_usd_per_year": -5154.189489593235
+ }
+}

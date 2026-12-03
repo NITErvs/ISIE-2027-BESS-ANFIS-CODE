@@ -1,0 +1,79 @@
+2026-12-01 19:00:33  main PSO seed 1: train J 31.2826, selected val J 21.9640, 1351 s
+2026-12-01 20:11:08  main MPA seed 1: train J 34.8399, selected val J 24.0942, 869 s
+2026-12-01 20:20:12  droop seed 1 done
+2026-12-01 20:29:19  droop seed 2 done
+2026-12-01 20:38:54  droop seed 3 done
+2026-12-01 20:48:05  droop seed 4 done
+2026-12-01 20:57:38  droop seed 5 done
+2026-12-01 20:58:26  [mpc] oracle 8/48 (44 s)
+2026-12-01 20:59:17  [mpc] oracle 16/48 (95 s)
+2026-12-01 21:00:04  [mpc] oracle 24/48 (142 s)
+2026-12-01 21:00:35  [mpc] oracle 32/48 (173 s)
+2026-12-01 21:01:06  [mpc] oracle 40/48 (203 s)
+2026-12-01 21:01:35  [mpc] oracle 48/48 (233 s)
+2026-12-01 21:01:36  [mpc] oracle done: mean J 31.923, max Jf 0.00e+00, fails 0
+2026-12-01 21:02:18  [mpc] RH calibration on training days: delta_ref 0.581, C 0.048, dT 2.98 K
+2026-12-01 21:03:57  [mpc] RH 8/48 (99 s)
+2026-12-01 21:05:36  [mpc] RH 16/48 (198 s)
+2026-12-01 21:07:13  [mpc] RH 24/48 (295 s)
+2026-12-01 21:08:57  [mpc] RH 32/48 (399 s)
+2026-12-01 21:10:46  [mpc] RH 40/48 (508 s)
+2026-12-01 21:12:36  [mpc] RH 48/48 (618 s)
+2026-12-01 21:12:36  [mpc] RH done: mean J 32.209, max Jf 0.00e+00, failed solves 0
+2026-12-01 21:12:36  mpc baselines done
+2026-12-01 21:28:19  main PSO seed 2: train J 31.8490, selected val J 22.7183, 224 s
+2026-12-01 21:43:46  main MPA seed 2: train J 31.8501, selected val J 22.5011, 927 s
+2026-12-01 21:59:05  warm PSO seed 1: train J 29.9200, selected val J 21.1252, 920 s
+2026-12-01 22:14:50  main PSO seed 3: train J 31.5342, selected val J 22.2038, 945 s
+2026-12-01 22:29:58  main MPA seed 3: train J 32.8114, selected val J 23.1033, 908 s
+2026-12-01 22:44:27  main PSO seed 4: train J 30.9708, selected val J 21.9164, 869 s
+2026-12-01 22:58:58  main MPA seed 4: train J 31.6412, selected val J 22.6051, 871 s
+2026-12-01 23:13:41  main PSO seed 5: train J 30.6357, selected val J 21.9735, 882 s
+2026-12-01 23:28:12  main MPA seed 5: train J 33.8286, selected val J 24.0652, 871 s
+2026-12-01 23:43:14  main PSO seed 6: train J 30.5978, selected val J 21.5489, 902 s
+2026-12-01 23:57:45  main MPA seed 6: train J 32.4496, selected val J 23.6693, 871 s
+2026-12-02 00:12:11  main PSO seed 7: train J 30.1557, selected val J 21.4590, 867 s
+2026-12-02 00:27:10  main MPA seed 7: train J 32.1674, selected val J 23.4445, 899 s
+2026-12-02 00:41:59  main PSO seed 8: train J 30.4764, selected val J 21.4133, 889 s
+2026-12-02 00:56:32  main MPA seed 8: train J 31.7706, selected val J 22.4767, 873 s
+2026-12-02 01:10:33  main PSO seed 9: train J 30.5138, selected val J 21.9616, 841 s
+2026-12-02 01:24:33  main MPA seed 9: train J 33.2681, selected val J 24.5348, 840 s
+2026-12-02 01:38:30  main PSO seed 10: train J 30.2587, selected val J 21.4906, 837 s
+2026-12-02 01:52:43  main MPA seed 10: train J 34.7124, selected val J 24.4094, 853 s
+2026-12-02 02:06:53  warm PSO seed 2: train J 30.0319, selected val J 21.1666, 850 s
+2026-12-02 02:21:00  warm PSO seed 3: train J 30.1176, selected val J 21.5634, 847 s
+2026-12-02 02:34:59  warm PSO seed 4: train J 29.9909, selected val J 21.1808, 839 s
+2026-12-02 02:48:43  warm PSO seed 5: train J 29.9589, selected val J 21.1084, 824 s
+2026-12-02 03:02:52  warm PSO seed 6: train J 30.1240, selected val J 21.3722, 850 s
+2026-12-02 03:16:46  warm PSO seed 7: train J 30.3345, selected val J 21.5907, 833 s
+2026-12-02 03:30:33  warm PSO seed 8: train J 30.1823, selected val J 21.5104, 827 s
+2026-12-02 03:44:39  warm PSO seed 9: train J 30.0423, selected val J 21.3331, 846 s
+2026-12-02 03:59:36  warm PSO seed 10: train J 30.2484, selected val J 21.4091, 897 s
+2026-12-02 03:59:36  ablation algorithm by rule D21: PSO-warm {'MPA': 23.556929363344977, 'PSO': 21.939003402392547, 'PSO-warm': 21.35266168313556}
+2026-12-02 04:14:49  lin PSO seed 1: train J 28.5670, selected val J 19.0095, 913 s
+2026-12-02 04:30:33  lin PSO seed 2: train J 29.0344, selected val J 19.6253, 944 s
+2026-12-02 04:46:29  lin PSO seed 3: train J 28.7921, selected val J 19.1769, 956 s
+2026-12-02 05:02:34  lin PSO seed 4: train J 28.6180, selected val J 19.2242, 965 s
+2026-12-02 05:18:36  lin PSO seed 5: train J 28.4975, selected val J 18.9958, 962 s
+2026-12-02 05:35:49  lin PSO seed 6: train J 29.0234, selected val J 19.7068, 1033 s
+2026-12-02 05:52:25  lin PSO seed 7: train J 28.5112, selected val J 18.8664, 997 s
+2026-12-02 06:08:44  lin PSO seed 8: train J 28.3866, selected val J 18.7975, 978 s
+2026-12-02 06:26:08  lin PSO seed 9: train J 28.6845, selected val J 19.3188, 1044 s
+2026-12-02 06:43:04  lin PSO seed 10: train J 28.4531, selected val J 19.1023, 1016 s
+2026-12-02 07:01:57  nosoh PSO seed 1: train J 29.6277, selected val J 20.8153, 1132 s
+2026-12-02 07:20:49  nosoh PSO seed 2: train J 29.6714, selected val J 20.8839, 1132 s
+2026-12-02 07:38:22  nosoh PSO seed 3: train J 29.8354, selected val J 21.1345, 1053 s
+2026-12-02 09:23:22  nosoh PSO seed 4: train J 29.6234, selected val J 20.8304, 1139 s
+2026-12-02 09:50:48  nosoh PSO seed 5: train J 29.6467, selected val J 20.7384, 1646 s
+2026-12-02 10:10:31  nof PSO seed 1: train J 30.2634, selected val J 21.3725, 1180 s
+2026-12-02 10:28:03  nof PSO seed 2: train J 30.3137, selected val J 21.3006, 1052 s
+2026-12-02 10:44:37  nof PSO seed 3: train J 29.9283, selected val J 21.2251, 994 s
+2026-12-02 11:00:47  nof PSO seed 4: train J 29.9939, selected val J 21.0687, 970 s
+2026-12-02 11:17:37  nof PSO seed 5: train J 30.2439, selected val J 21.4249, 1010 s
+2026-12-02 11:50:42  long PSO seed 1: train J 30.4487, selected val J 21.6161, 1985 s
+2026-12-02 13:35:17  long PSO seed 2: train J 30.6060, selected val J 21.5886, 1782 s
+2026-12-02 14:08:41  long PSO seed 3: train J 30.1047, selected val J 21.1579, 2004 s
+2026-12-02 15:01:09  long MPA seed 1: train J 30.8451, selected val J 22.4423, 3148 s
+2026-12-02 15:50:02  long MPA seed 2: train J 32.5513, selected val J 22.4551, 2934 s
+2026-12-02 16:39:52  long MPA seed 3: train J 31.0814, selected val J 22.3024, 2989 s
+2026-12-02 16:39:52  queue finished

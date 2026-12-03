@@ -1,0 +1,521 @@
+[
+ {
+  "type": "train",
+  "tag": "main",
+  "alg": "PSO",
+  "seed": 1,
+  "budget": 6000
+ },
+ {
+  "type": "train",
+  "tag": "main",
+  "alg": "MPA",
+  "seed": 1,
+  "budget": 6000
+ },
+ {
+  "type": "droop",
+  "seed": 1,
+  "budget": 6000,
+  "hold": false
+ },
+ {
+  "type": "droop",
+  "seed": 2,
+  "budget": 6000,
+  "hold": false
+ },
+ {
+  "type": "droop",
+  "seed": 3,
+  "budget": 6000,
+  "hold": false
+ },
+ {
+  "type": "droop",
+  "seed": 4,
+  "budget": 6000,
+  "hold": false
+ },
+ {
+  "type": "droop",
+  "seed": 5,
+  "budget": 6000,
+  "hold": false
+ },
+ {
+  "type": "mpc",
+  "hold": false
+ },
+ {
+  "type": "train",
+  "tag": "main",
+  "alg": "PSO",
+  "seed": 2,
+  "budget": 6000
+ },
+ {
+  "type": "train",
+  "tag": "main",
+  "alg": "MPA",
+  "seed": 2,
+  "budget": 6000
+ },
+ {
+  "type": "train",
+  "tag": "warm",
+  "alg": "PSO",
+  "seed": 1,
+  "budget": 6000,
+  "init": "warm"
+ },
+ {
+  "type": "train",
+  "tag": "main",
+  "alg": "PSO",
+  "seed": 3,
+  "budget": 6000
+ },
+ {
+  "type": "train",
+  "tag": "main",
+  "alg": "MPA",
+  "seed": 3,
+  "budget": 6000
+ },
+ {
+  "type": "train",
+  "tag": "main",
+  "alg": "PSO",
+  "seed": 4,
+  "budget": 6000
+ },
+ {
+  "type": "train",
+  "tag": "main",
+  "alg": "MPA",
+  "seed": 4,
+  "budget": 6000
+ },
+ {
+  "type": "train",
+  "tag": "main",
+  "alg": "PSO",
+  "seed": 5,
+  "budget": 6000
+ },
+ {
+  "type": "train",
+  "tag": "main",
+  "alg": "MPA",
+  "seed": 5,
+  "budget": 6000
+ },
+ {
+  "type": "train",
+  "tag": "main",
+  "alg": "PSO",
+  "seed": 6,
+  "budget": 6000
+ },
+ {
+  "type": "train",
+  "tag": "main",
+  "alg": "MPA",
+  "seed": 6,
+  "budget": 6000
+ },
+ {
+  "type": "train",
+  "tag": "main",
+  "alg": "PSO",
+  "seed": 7,
+  "budget": 6000
+ },
+ {
+  "type": "train",
+  "tag": "main",
+  "alg": "MPA",
+  "seed": 7,
+  "budget": 6000
+ },
+ {
+  "type": "train",
+  "tag": "main",
+  "alg": "PSO",
+  "seed": 8,
+  "budget": 6000
+ },
+ {
+  "type": "train",
+  "tag": "main",
+  "alg": "MPA",
+  "seed": 8,
+  "budget": 6000
+ },
+ {
+  "type": "train",
+  "tag": "main",
+  "alg": "PSO",
+  "seed": 9,
+  "budget": 6000
+ },
+ {
+  "type": "train",
+  "tag": "main",
+  "alg": "MPA",
+  "seed": 9,
+  "budget": 6000
+ },
+ {
+  "type": "train",
+  "tag": "main",
+  "alg": "PSO",
+  "seed": 10,
+  "budget": 6000
+ },
+ {
+  "type": "train",
+  "tag": "main",
+  "alg": "MPA",
+  "seed": 10,
+  "budget": 6000
+ },
+ {
+  "type": "train",
+  "tag": "warm",
+  "alg": "PSO",
+  "seed": 2,
+  "budget": 6000,
+  "init": "warm"
+ },
+ {
+  "type": "train",
+  "tag": "warm",
+  "alg": "PSO",
+  "seed": 3,
+  "budget": 6000,
+  "init": "warm"
+ },
+ {
+  "type": "train",
+  "tag": "warm",
+  "alg": "PSO",
+  "seed": 4,
+  "budget": 6000,
+  "init": "warm"
+ },
+ {
+  "type": "train",
+  "tag": "warm",
+  "alg": "PSO",
+  "seed": 5,
+  "budget": 6000,
+  "init": "warm"
+ },
+ {
+  "type": "train",
+  "tag": "warm",
+  "alg": "PSO",
+  "seed": 6,
+  "budget": 6000,
+  "init": "warm"
+ },
+ {
+  "type": "train",
+  "tag": "warm",
+  "alg": "PSO",
+  "seed": 7,
+  "budget": 6000,
+  "init": "warm"
+ },
+ {
+  "type": "train",
+  "tag": "warm",
+  "alg": "PSO",
+  "seed": 8,
+  "budget": 6000,
+  "init": "warm"
+ },
+ {
+  "type": "train",
+  "tag": "warm",
+  "alg": "PSO",
+  "seed": 9,
+  "budget": 6000,
+  "init": "warm"
+ },
+ {
+  "type": "train",
+  "tag": "warm",
+  "alg": "PSO",
+  "seed": 10,
+  "budget": 6000,
+  "init": "warm"
+ },
+ {
+  "type": "train",
+  "tag": "lin",
+  "alg": "rule",
+  "seed": 1,
+  "budget": 6000,
+  "cost_mode": "linear"
+ },
+ {
+  "type": "train",
+  "tag": "lin",
+  "alg": "rule",
+  "seed": 2,
+  "budget": 6000,
+  "cost_mode": "linear"
+ },
+ {
+  "type": "train",
+  "tag": "lin",
+  "alg": "rule",
+  "seed": 3,
+  "budget": 6000,
+  "cost_mode": "linear"
+ },
+ {
+  "type": "train",
+  "tag": "lin",
+  "alg": "rule",
+  "seed": 4,
+  "budget": 6000,
+  "cost_mode": "linear"
+ },
+ {
+  "type": "train",
+  "tag": "lin",
+  "alg": "rule",
+  "seed": 5,
+  "budget": 6000,
+  "cost_mode": "linear"
+ },
+ {
+  "type": "train",
+  "tag": "lin",
+  "alg": "rule",
+  "seed": 6,
+  "budget": 6000,
+  "cost_mode": "linear"
+ },
+ {
+  "type": "train",
+  "tag": "lin",
+  "alg": "rule",
+  "seed": 7,
+  "budget": 6000,
+  "cost_mode": "linear"
+ },
+ {
+  "type": "train",
+  "tag": "lin",
+  "alg": "rule",
+  "seed": 8,
+  "budget": 6000,
+  "cost_mode": "linear"
+ },
+ {
+  "type": "train",
+  "tag": "lin",
+  "alg": "rule",
+  "seed": 9,
+  "budget": 6000,
+  "cost_mode": "linear"
+ },
+ {
+  "type": "train",
+  "tag": "lin",
+  "alg": "rule",
+  "seed": 10,
+  "budget": 6000,
+  "cost_mode": "linear"
+ },
+ {
+  "type": "train",
+  "tag": "nosoh",
+  "alg": "rule",
+  "seed": 1,
+  "budget": 6000,
+  "mask": [
+   1,
+   1,
+   1,
+   1,
+   0
+  ]
+ },
+ {
+  "type": "train",
+  "tag": "nosoh",
+  "alg": "rule",
+  "seed": 2,
+  "budget": 6000,
+  "mask": [
+   1,
+   1,
+   1,
+   1,
+   0
+  ]
+ },
+ {
+  "type": "train",
+  "tag": "nosoh",
+  "alg": "rule",
+  "seed": 3,
+  "budget": 6000,
+  "mask": [
+   1,
+   1,
+   1,
+   1,
+   0
+  ]
+ },
+ {
+  "type": "train",
+  "tag": "nosoh",
+  "alg": "rule",
+  "seed": 4,
+  "budget": 6000,
+  "mask": [
+   1,
+   1,
+   1,
+   1,
+   0
+  ]
+ },
+ {
+  "type": "train",
+  "tag": "nosoh",
+  "alg": "rule",
+  "seed": 5,
+  "budget": 6000,
+  "mask": [
+   1,
+   1,
+   1,
+   1,
+   0
+  ]
+ },
+ {
+  "type": "train",
+  "tag": "nof",
+  "alg": "rule",
+  "seed": 1,
+  "budget": 6000,
+  "mask": [
+   1,
+   1,
+   0,
+   1,
+   1
+  ]
+ },
+ {
+  "type": "train",
+  "tag": "nof",
+  "alg": "rule",
+  "seed": 2,
+  "budget": 6000,
+  "mask": [
+   1,
+   1,
+   0,
+   1,
+   1
+  ]
+ },
+ {
+  "type": "train",
+  "tag": "nof",
+  "alg": "rule",
+  "seed": 3,
+  "budget": 6000,
+  "mask": [
+   1,
+   1,
+   0,
+   1,
+   1
+  ]
+ },
+ {
+  "type": "train",
+  "tag": "nof",
+  "alg": "rule",
+  "seed": 4,
+  "budget": 6000,
+  "mask": [
+   1,
+   1,
+   0,
+   1,
+   1
+  ]
+ },
+ {
+  "type": "train",
+  "tag": "nof",
+  "alg": "rule",
+  "seed": 5,
+  "budget": 6000,
+  "mask": [
+   1,
+   1,
+   0,
+   1,
+   1
+  ]
+ },
+ {
+  "type": "train",
+  "tag": "long",
+  "alg": "PSO",
+  "seed": 1,
+  "budget": 18000,
+  "resume": "main"
+ },
+ {
+  "type": "train",
+  "tag": "long",
+  "alg": "PSO",
+  "seed": 2,
+  "budget": 18000,
+  "resume": "main"
+ },
+ {
+  "type": "train",
+  "tag": "long",
+  "alg": "PSO",
+  "seed": 3,
+  "budget": 18000,
+  "resume": "main"
+ },
+ {
+  "type": "train",
+  "tag": "long",
+  "alg": "MPA",
+  "seed": 1,
+  "budget": 18000
+ },
+ {
+  "type": "train",
+  "tag": "long",
+  "alg": "MPA",
+  "seed": 2,
+  "budget": 18000
+ },
+ {
+  "type": "train",
+  "tag": "long",
+  "alg": "MPA",
+  "seed": 3,
+  "budget": 18000
+ }
+]

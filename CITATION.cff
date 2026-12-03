@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite it as below."
+title: "Degradation-aware neuro-fuzzy voltage support by battery storage: code and results"
+type: software
+authors:
+  - family-names: "SURNAME"
+    given-names: "Diego"
+    affiliation: "AFFILIATION"
+license: MIT
+version: "R2"
+date-released: "2026-12-15"
+repository-code: "https://github.com/USER/REPOSITORY"
