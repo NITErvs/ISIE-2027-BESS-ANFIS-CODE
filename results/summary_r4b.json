@@ -1,0 +1,1595 @@
+{
+ "escalation": {
+  "max_training_excess": 0.5048397708541439,
+  "eps": 1.01,
+  "win": 15,
+  "n1": 10,
+  "dvs": 0.03,
+  "family": "warmf_PSO"
+ },
+ "directional": {
+  "grid": [
+   {
+    "vdir": 0.95,
+    "train": {
+     "flags": 0,
+     "runs_flagged": 0,
+     "fallbacks": 0,
+     "trips": 0,
+     "runs": 800
+    },
+    "val": {
+     "flags": 0,
+     "runs_flagged": 0,
+     "fallbacks": 0,
+     "trips": 0,
+     "runs": 100
+    }
+   },
+   {
+    "vdir": 0.955,
+    "train": {
+     "flags": 0,
+     "runs_flagged": 0,
+     "fallbacks": 0,
+     "trips": 0,
+     "runs": 800
+    },
+    "val": {
+     "flags": 0,
+     "runs_flagged": 0,
+     "fallbacks": 0,
+     "trips": 0,
+     "runs": 100
+    }
+   },
+   {
+    "vdir": 0.96,
+    "train": {
+     "flags": 0,
+     "runs_flagged": 0,
+     "fallbacks": 0,
+     "trips": 0,
+     "runs": 800
+    },
+    "val": {
+     "flags": 0,
+     "runs_flagged": 0,
+     "fallbacks": 0,
+     "trips": 0,
+     "runs": 100
+    }
+   },
+   {
+    "vdir": 0.965,
+    "train": {
+     "flags": 0,
+     "runs_flagged": 0,
+     "fallbacks": 0,
+     "trips": 0,
+     "runs": 800
+    },
+    "val": {
+     "flags": 0,
+     "runs_flagged": 0,
+     "fallbacks": 0,
+     "trips": 0,
+     "runs": 100
+    }
+   },
+   {
+    "vdir": 0.97,
+    "train": {
+     "flags": 179,
+     "runs_flagged": 35,
+     "fallbacks": 5,
+     "trips": 0,
+     "runs": 800
+    },
+    "val": {
+     "flags": 5,
+     "runs_flagged": 3,
+     "fallbacks": 0,
+     "trips": 0,
+     "runs": 100
+    }
+   },
+   {
+    "vdir": 0.975,
+    "train": {
+     "flags": 1176,
+     "runs_flagged": 153,
+     "fallbacks": 85,
+     "trips": 0,
+     "runs": 800
+    },
+    "val": {
+     "flags": 147,
+     "runs_flagged": 15,
+     "fallbacks": 9,
+     "trips": 0,
+     "runs": 100
+    }
+   },
+   {
+    "vdir": 0.98,
+    "train": {
+     "flags": 3559,
+     "runs_flagged": 373,
+     "fallbacks": 278,
+     "trips": 0,
+     "runs": 800
+    },
+    "val": {
+     "flags": 354,
+     "runs_flagged": 42,
+     "fallbacks": 25,
+     "trips": 0,
+     "runs": 100
+    }
+   }
+  ],
+  "rule": "largest vdir with no flag in any fault-free training or validation run",
+  "vdir": 0.965
+ },
+ "false_alarm": {
+  "without directional check": {
+   "flags": 0,
+   "runs_flagged": 0,
+   "fallbacks": 0,
+   "trips": 0,
+   "runs": 480
+  },
+  "with directional check": {
+   "flags": 0,
+   "runs_flagged": 0,
+   "fallbacks": 0,
+   "trips": 0,
+   "runs": 480
+  }
+ },
+ "false_alarm_test_grid": [
+  {
+   "vdir": 0.95,
+   "flags": 0,
+   "runs_flagged": 0,
+   "fallbacks": 0,
+   "trips": 0,
+   "runs": 480
+  },
+  {
+   "vdir": 0.955,
+   "flags": 0,
+   "runs_flagged": 0,
+   "fallbacks": 0,
+   "trips": 0,
+   "runs": 480
+  },
+  {
+   "vdir": 0.96,
+   "flags": 0,
+   "runs_flagged": 0,
+   "fallbacks": 0,
+   "trips": 0,
+   "runs": 480
+  },
+  {
+   "vdir": 0.965,
+   "flags": 0,
+   "runs_flagged": 0,
+   "fallbacks": 0,
+   "trips": 0,
+   "runs": 480
+  },
+  {
+   "vdir": 0.97,
+   "flags": 275,
+   "runs_flagged": 39,
+   "fallbacks": 17,
+   "trips": 0,
+   "runs": 480
+  },
+  {
+   "vdir": 0.975,
+   "flags": 876,
+   "runs_flagged": 108,
+   "fallbacks": 67,
+   "trips": 0,
+   "runs": 480
+  },
+  {
+   "vdir": 0.98,
+   "flags": 2358,
+   "runs_flagged": 256,
+   "fallbacks": 187,
+   "trips": 0,
+   "runs": 480
+  }
+ ],
+ "representative": {
+  "seed": 9
+ },
+ "faults": {
+  "none": {
+   "no safety layer": {
+    "vmin_window": 0.955118140803491,
+    "vmin_day": 0.9521792663649845,
+    "pcc_below_day": 0.0,
+    "soc_out_min": 205.0,
+    "t_fallback": null,
+    "t_trip": null
+   },
+   "filter only": {
+    "vmin_window": 0.9525095439300805,
+    "vmin_day": 0.9494678572187866,
+    "pcc_below_day": 2.0,
+    "soc_out_min": 0.0,
+    "t_fallback": null,
+    "t_trip": null
+   },
+   "filter + escalation": {
+    "vmin_window": 0.9525095439300805,
+    "vmin_day": 0.9494678572187866,
+    "pcc_below_day": 2.0,
+    "soc_out_min": 0.0,
+    "t_fallback": null,
+    "t_trip": null
+   }
+  },
+  "stuck output": {
+   "no safety layer": {
+    "vmin_window": 0.9120366980669788,
+    "vmin_day": 0.9120366980669788,
+    "pcc_below_day": 30.0,
+    "soc_out_min": 298.0,
+    "t_fallback": null,
+    "t_trip": null
+   },
+   "filter only": {
+    "vmin_window": 0.930431731032591,
+    "vmin_day": 0.930431731032591,
+    "pcc_below_day": 32.0,
+    "soc_out_min": 0.0,
+    "t_fallback": null,
+    "t_trip": null
+   },
+   "filter + escalation": {
+    "vmin_window": 0.9409404484572997,
+    "vmin_day": 0.9409404484572997,
+    "pcc_below_day": 31.0,
+    "soc_out_min": 0.0,
+    "t_fallback": 9.0,
+    "t_trip": null
+   }
+  },
+  "erratic output": {
+   "no safety layer": {
+    "vmin_window": 0.8276983194696972,
+    "vmin_day": 0.8276983194696972,
+    "pcc_below_day": 25.0,
+    "soc_out_min": 81.0,
+    "t_fallback": null,
+    "t_trip": null
+   },
+   "filter only": {
+    "vmin_window": 0.9335750490978963,
+    "vmin_day": 0.9335750490978963,
+    "pcc_below_day": 30.0,
+    "soc_out_min": 0.0,
+    "t_fallback": null,
+    "t_trip": null
+   },
+   "filter + escalation": {
+    "vmin_window": 0.9416240463180584,
+    "vmin_day": 0.9416240463180584,
+    "pcc_below_day": 31.0,
+    "soc_out_min": 0.0,
+    "t_fallback": 11.0,
+    "t_trip": null
+   }
+  },
+  "NaN output": {
+   "no safety layer": {
+    "vmin_window": 0.9079686671650481,
+    "vmin_day": 0.9079686671650481,
+    "pcc_below_day": 30.0,
+    "soc_out_min": 0.0,
+    "t_fallback": null,
+    "t_trip": null
+   },
+   "filter only": {
+    "vmin_window": 0.9079686671650481,
+    "vmin_day": 0.9079686671650481,
+    "pcc_below_day": 39.0,
+    "soc_out_min": 0.0,
+    "t_fallback": null,
+    "t_trip": null
+   },
+   "filter + escalation": {
+    "vmin_window": 0.9180115703938536,
+    "vmin_day": 0.9180115703938536,
+    "pcc_below_day": 34.0,
+    "soc_out_min": 0.0,
+    "t_fallback": 9.0,
+    "t_trip": null
+   }
+  },
+  "sign inversion": {
+   "no safety layer": {
+    "vmin_window": 0.8468335685672569,
+    "vmin_day": 0.8468335685672569,
+    "pcc_below_day": 30.0,
+    "soc_out_min": 0.0,
+    "t_fallback": null,
+    "t_trip": null
+   },
+   "filter only": {
+    "vmin_window": 0.8563127941844741,
+    "vmin_day": 0.8563127941844741,
+    "pcc_below_day": 58.0,
+    "soc_out_min": 0.0,
+    "t_fallback": null,
+    "t_trip": null
+   },
+   "filter + escalation": {
+    "vmin_window": 0.9107152114317444,
+    "vmin_day": 0.9107152114317444,
+    "pcc_below_day": 35.0,
+    "soc_out_min": 0.0,
+    "t_fallback": 9.0,
+    "t_trip": null
+   }
+  },
+  "V-sensor stuck at 1.08 pu": {
+   "no safety layer": {
+    "vmin_window": 0.8898179112436665,
+    "vmin_day": 0.8898179112436665,
+    "pcc_below_day": 33.0,
+    "soc_out_min": 0.0,
+    "t_fallback": null,
+    "t_trip": null
+   },
+   "filter only": {
+    "vmin_window": 0.8854300177083361,
+    "vmin_day": 0.8854300177083361,
+    "pcc_below_day": 55.0,
+    "soc_out_min": 0.0,
+    "t_fallback": null,
+    "t_trip": null
+   },
+   "filter + escalation": {
+    "vmin_window": 0.893219601783542,
+    "vmin_day": 0.893219601783542,
+    "pcc_below_day": 259.0,
+    "soc_out_min": 0.0,
+    "t_fallback": 9.0,
+    "t_trip": 19.0
+   }
+  }
+ },
+ "faults_std_fallback": {
+  "none": {
+   "no safety layer": {
+    "vmin_window": 0.955118140803491,
+    "vmin_day": 0.9521792663649845,
+    "pcc_below_day": 0.0,
+    "soc_out_min": 205.0,
+    "t_fallback": null,
+    "t_trip": null
+   },
+   "filter only": {
+    "vmin_window": 0.9525095439300805,
+    "vmin_day": 0.9494678572187866,
+    "pcc_below_day": 2.0,
+    "soc_out_min": 0.0,
+    "t_fallback": null,
+    "t_trip": null
+   },
+   "filter + escalation": {
+    "vmin_window": 0.9525095439300805,
+    "vmin_day": 0.9494678572187866,
+    "pcc_below_day": 2.0,
+    "soc_out_min": 0.0,
+    "t_fallback": null,
+    "t_trip": null
+   }
+  },
+  "stuck output": {
+   "no safety layer": {
+    "vmin_window": 0.9120366980669788,
+    "vmin_day": 0.9120366980669788,
+    "pcc_below_day": 30.0,
+    "soc_out_min": 298.0,
+    "t_fallback": null,
+    "t_trip": null
+   },
+   "filter only": {
+    "vmin_window": 0.930431731032591,
+    "vmin_day": 0.930431731032591,
+    "pcc_below_day": 32.0,
+    "soc_out_min": 0.0,
+    "t_fallback": null,
+    "t_trip": null
+   },
+   "filter + escalation": {
+    "vmin_window": 0.9377420024828541,
+    "vmin_day": 0.935762909882949,
+    "pcc_below_day": 247.0,
+    "soc_out_min": 0.0,
+    "t_fallback": 9.0,
+    "t_trip": null
+   }
+  },
+  "erratic output": {
+   "no safety layer": {
+    "vmin_window": 0.8276983194696972,
+    "vmin_day": 0.8276983194696972,
+    "pcc_below_day": 25.0,
+    "soc_out_min": 81.0,
+    "t_fallback": null,
+    "t_trip": null
+   },
+   "filter only": {
+    "vmin_window": 0.9335750490978963,
+    "vmin_day": 0.9335750490978963,
+    "pcc_below_day": 30.0,
+    "soc_out_min": 0.0,
+    "t_fallback": null,
+    "t_trip": null
+   },
+   "filter + escalation": {
+    "vmin_window": 0.9337930670319144,
+    "vmin_day": 0.9337930670319144,
+    "pcc_below_day": 245.0,
+    "soc_out_min": 0.0,
+    "t_fallback": 11.0,
+    "t_trip": null
+   }
+  },
+  "NaN output": {
+   "no safety layer": {
+    "vmin_window": 0.9079686671650481,
+    "vmin_day": 0.9079686671650481,
+    "pcc_below_day": 30.0,
+    "soc_out_min": 0.0,
+    "t_fallback": null,
+    "t_trip": null
+   },
+   "filter only": {
+    "vmin_window": 0.9079686671650481,
+    "vmin_day": 0.9079686671650481,
+    "pcc_below_day": 39.0,
+    "soc_out_min": 0.0,
+    "t_fallback": null,
+    "t_trip": null
+   },
+   "filter + escalation": {
+    "vmin_window": 0.9180115703938536,
+    "vmin_day": 0.9180115703938536,
+    "pcc_below_day": 226.0,
+    "soc_out_min": 0.0,
+    "t_fallback": 9.0,
+    "t_trip": null
+   }
+  },
+  "sign inversion": {
+   "no safety layer": {
+    "vmin_window": 0.8468335685672569,
+    "vmin_day": 0.8468335685672569,
+    "pcc_below_day": 30.0,
+    "soc_out_min": 0.0,
+    "t_fallback": null,
+    "t_trip": null
+   },
+   "filter only": {
+    "vmin_window": 0.8563127941844741,
+    "vmin_day": 0.8563127941844741,
+    "pcc_below_day": 58.0,
+    "soc_out_min": 0.0,
+    "t_fallback": null,
+    "t_trip": null
+   },
+   "filter + escalation": {
+    "vmin_window": 0.9107152114317444,
+    "vmin_day": 0.9107152114317444,
+    "pcc_below_day": 226.0,
+    "soc_out_min": 0.0,
+    "t_fallback": 9.0,
+    "t_trip": null
+   }
+  },
+  "V-sensor stuck at 1.08 pu": {
+   "no safety layer": {
+    "vmin_window": 0.8898179112436665,
+    "vmin_day": 0.8898179112436665,
+    "pcc_below_day": 33.0,
+    "soc_out_min": 0.0,
+    "t_fallback": null,
+    "t_trip": null
+   },
+   "filter only": {
+    "vmin_window": 0.8854300177083361,
+    "vmin_day": 0.8854300177083361,
+    "pcc_below_day": 55.0,
+    "soc_out_min": 0.0,
+    "t_fallback": null,
+    "t_trip": null
+   },
+   "filter + escalation": {
+    "vmin_window": 0.893219601783542,
+    "vmin_day": 0.893219601783542,
+    "pcc_below_day": 259.0,
+    "soc_out_min": 0.0,
+    "t_fallback": 9.0,
+    "t_trip": 19.0
+   }
+  }
+ },
+ "fault_grid": {
+  "without directional check": {
+   "false_fallbacks_nofault": 0,
+   "faults": {
+    "stuck output": {
+     "by_onset": [
+      {
+       "onset_h": 3,
+       "n": 480,
+       "detected": 480,
+       "early": 0,
+       "delay_min": 9.0,
+       "delay_max": 9.0,
+       "trips": 0,
+       "undetected_harmful": 0,
+       "undetected_extra_min_median": 0.0,
+       "undetected_extra_min_max": 0
+      },
+      {
+       "onset_h": 9,
+       "n": 480,
+       "detected": 480,
+       "early": 0,
+       "delay_min": 9.0,
+       "delay_max": 9.0,
+       "trips": 0,
+       "undetected_harmful": 0,
+       "undetected_extra_min_median": 0.0,
+       "undetected_extra_min_max": 0
+      },
+      {
+       "onset_h": 12,
+       "n": 480,
+       "detected": 480,
+       "early": 0,
+       "delay_min": 9.0,
+       "delay_max": 9.0,
+       "trips": 0,
+       "undetected_harmful": 0,
+       "undetected_extra_min_median": 0.0,
+       "undetected_extra_min_max": 0
+      },
+      {
+       "onset_h": 15,
+       "n": 480,
+       "detected": 480,
+       "early": 0,
+       "delay_min": 9.0,
+       "delay_max": 9.0,
+       "trips": 0,
+       "undetected_harmful": 0,
+       "undetected_extra_min_median": 0.0,
+       "undetected_extra_min_max": 0
+      },
+      {
+       "onset_h": 18,
+       "n": 480,
+       "detected": 480,
+       "early": 0,
+       "delay_min": 9.0,
+       "delay_max": 9.0,
+       "trips": 0,
+       "undetected_harmful": 0,
+       "undetected_extra_min_median": 0.0,
+       "undetected_extra_min_max": 0
+      },
+      {
+       "onset_h": 21,
+       "n": 480,
+       "detected": 480,
+       "early": 0,
+       "delay_min": 9.0,
+       "delay_max": 9.0,
+       "trips": 0,
+       "undetected_harmful": 0,
+       "undetected_extra_min_median": 0.0,
+       "undetected_extra_min_max": 0
+      }
+     ],
+     "n": 2880,
+     "detected": 2880,
+     "rate": 1.0,
+     "delay_min": 9.0,
+     "delay_max": 9.0,
+     "trips": 0,
+     "undetected": 0,
+     "undetected_harmful": 0,
+     "undetected_extra_min_max": 0
+    },
+    "erratic output": {
+     "by_onset": [
+      {
+       "onset_h": 3,
+       "n": 480,
+       "detected": 433,
+       "early": 0,
+       "delay_min": 9.0,
+       "delay_max": 29.0,
+       "trips": 0,
+       "undetected_harmful": 0,
+       "undetected_extra_min_median": 0.0,
+       "undetected_extra_min_max": 0
+      },
+      {
+       "onset_h": 9,
+       "n": 480,
+       "detected": 433,
+       "early": 0,
+       "delay_min": 9.0,
+       "delay_max": 29.0,
+       "trips": 0,
+       "undetected_harmful": 0,
+       "undetected_extra_min_median": 0.0,
+       "undetected_extra_min_max": 0
+      },
+      {
+       "onset_h": 12,
+       "n": 480,
+       "detected": 465,
+       "early": 0,
+       "delay_min": 9.0,
+       "delay_max": 29.0,
+       "trips": 0,
+       "undetected_harmful": 7,
+       "undetected_extra_min_median": 1.0,
+       "undetected_extra_min_max": 13
+      },
+      {
+       "onset_h": 15,
+       "n": 480,
+       "detected": 465,
+       "early": 0,
+       "delay_min": 9.0,
+       "delay_max": 29.0,
+       "trips": 0,
+       "undetected_harmful": 8,
+       "undetected_extra_min_median": 3.0,
+       "undetected_extra_min_max": 9
+      },
+      {
+       "onset_h": 18,
+       "n": 480,
+       "detected": 436,
+       "early": 0,
+       "delay_min": 9.0,
+       "delay_max": 29.0,
+       "trips": 0,
+       "undetected_harmful": 1,
+       "undetected_extra_min_median": 1.0,
+       "undetected_extra_min_max": 1
+      },
+      {
+       "onset_h": 21,
+       "n": 480,
+       "detected": 433,
+       "early": 0,
+       "delay_min": 9.0,
+       "delay_max": 29.0,
+       "trips": 0,
+       "undetected_harmful": 0,
+       "undetected_extra_min_median": 0.0,
+       "undetected_extra_min_max": 0
+      }
+     ],
+     "n": 2880,
+     "detected": 2665,
+     "rate": 0.9253472222222222,
+     "delay_min": 9.0,
+     "delay_max": 29.0,
+     "trips": 0,
+     "undetected": 215,
+     "undetected_harmful": 16,
+     "undetected_extra_min_max": 13
+    },
+    "NaN output": {
+     "by_onset": [
+      {
+       "onset_h": 3,
+       "n": 480,
+       "detected": 480,
+       "early": 0,
+       "delay_min": 9.0,
+       "delay_max": 9.0,
+       "trips": 0,
+       "undetected_harmful": 0,
+       "undetected_extra_min_median": 0.0,
+       "undetected_extra_min_max": 0
+      },
+      {
+       "onset_h": 9,
+       "n": 480,
+       "detected": 480,
+       "early": 0,
+       "delay_min": 9.0,
+       "delay_max": 9.0,
+       "trips": 0,
+       "undetected_harmful": 0,
+       "undetected_extra_min_median": 0.0,
+       "undetected_extra_min_max": 0
+      },
+      {
+       "onset_h": 12,
+       "n": 480,
+       "detected": 480,
+       "early": 0,
+       "delay_min": 9.0,
+       "delay_max": 9.0,
+       "trips": 0,
+       "undetected_harmful": 0,
+       "undetected_extra_min_median": 0.0,
+       "undetected_extra_min_max": 0
+      },
+      {
+       "onset_h": 15,
+       "n": 480,
+       "detected": 480,
+       "early": 0,
+       "delay_min": 9.0,
+       "delay_max": 9.0,
+       "trips": 0,
+       "undetected_harmful": 0,
+       "undetected_extra_min_median": 0.0,
+       "undetected_extra_min_max": 0
+      },
+      {
+       "onset_h": 18,
+       "n": 480,
+       "detected": 480,
+       "early": 0,
+       "delay_min": 9.0,
+       "delay_max": 9.0,
+       "trips": 0,
+       "undetected_harmful": 0,
+       "undetected_extra_min_median": 0.0,
+       "undetected_extra_min_max": 0
+      },
+      {
+       "onset_h": 21,
+       "n": 480,
+       "detected": 480,
+       "early": 0,
+       "delay_min": 9.0,
+       "delay_max": 9.0,
+       "trips": 0,
+       "undetected_harmful": 0,
+       "undetected_extra_min_median": 0.0,
+       "undetected_extra_min_max": 0
+      }
+     ],
+     "n": 2880,
+     "detected": 2880,
+     "rate": 1.0,
+     "delay_min": 9.0,
+     "delay_max": 9.0,
+     "trips": 0,
+     "undetected": 0,
+     "undetected_harmful": 0,
+     "undetected_extra_min_max": 0
+    },
+    "sign inversion": {
+     "by_onset": [
+      {
+       "onset_h": 3,
+       "n": 480,
+       "detected": 230,
+       "early": 0,
+       "delay_min": 21.0,
+       "delay_max": 29.0,
+       "trips": 0,
+       "undetected_harmful": 77,
+       "undetected_extra_min_median": 8.0,
+       "undetected_extra_min_max": 11
+      },
+      {
+       "onset_h": 9,
+       "n": 480,
+       "detected": 331,
+       "early": 0,
+       "delay_min": 21.0,
+       "delay_max": 29.0,
+       "trips": 0,
+       "undetected_harmful": 71,
+       "undetected_extra_min_median": 9.0,
+       "undetected_extra_min_max": 13
+      },
+      {
+       "onset_h": 12,
+       "n": 480,
+       "detected": 480,
+       "early": 0,
+       "delay_min": 11.0,
+       "delay_max": 16.0,
+       "trips": 0,
+       "undetected_harmful": 0,
+       "undetected_extra_min_median": 0.0,
+       "undetected_extra_min_max": 0
+      },
+      {
+       "onset_h": 15,
+       "n": 480,
+       "detected": 480,
+       "early": 0,
+       "delay_min": 9.0,
+       "delay_max": 15.0,
+       "trips": 0,
+       "undetected_harmful": 0,
+       "undetected_extra_min_median": 0.0,
+       "undetected_extra_min_max": 0
+      },
+      {
+       "onset_h": 18,
+       "n": 480,
+       "detected": 471,
+       "early": 0,
+       "delay_min": 19.0,
+       "delay_max": 28.0,
+       "trips": 0,
+       "undetected_harmful": 0,
+       "undetected_extra_min_median": 0.0,
+       "undetected_extra_min_max": 0
+      },
+      {
+       "onset_h": 21,
+       "n": 480,
+       "detected": 432,
+       "early": 0,
+       "delay_min": 18.0,
+       "delay_max": 29.0,
+       "trips": 0,
+       "undetected_harmful": 4,
+       "undetected_extra_min_median": 9.5,
+       "undetected_extra_min_max": 11
+      }
+     ],
+     "n": 2880,
+     "detected": 2424,
+     "rate": 0.8416666666666667,
+     "delay_min": 9.0,
+     "delay_max": 29.0,
+     "trips": 0,
+     "undetected": 456,
+     "undetected_harmful": 152,
+     "undetected_extra_min_max": 13
+    },
+    "V-sensor stuck at 1.08 pu": {
+     "by_onset": [
+      {
+       "onset_h": 3,
+       "n": 480,
+       "detected": 480,
+       "early": 0,
+       "delay_min": 9.0,
+       "delay_max": 9.0,
+       "trips": 480,
+       "undetected_harmful": 0,
+       "undetected_extra_min_median": 0.0,
+       "undetected_extra_min_max": 0
+      },
+      {
+       "onset_h": 9,
+       "n": 480,
+       "detected": 480,
+       "early": 0,
+       "delay_min": 9.0,
+       "delay_max": 9.0,
+       "trips": 480,
+       "undetected_harmful": 0,
+       "undetected_extra_min_median": 0.0,
+       "undetected_extra_min_max": 0
+      },
+      {
+       "onset_h": 12,
+       "n": 480,
+       "detected": 480,
+       "early": 0,
+       "delay_min": 9.0,
+       "delay_max": 9.0,
+       "trips": 480,
+       "undetected_harmful": 0,
+       "undetected_extra_min_median": 0.0,
+       "undetected_extra_min_max": 0
+      },
+      {
+       "onset_h": 15,
+       "n": 480,
+       "detected": 480,
+       "early": 0,
+       "delay_min": 9.0,
+       "delay_max": 9.0,
+       "trips": 480,
+       "undetected_harmful": 0,
+       "undetected_extra_min_median": 0.0,
+       "undetected_extra_min_max": 0
+      },
+      {
+       "onset_h": 18,
+       "n": 480,
+       "detected": 480,
+       "early": 0,
+       "delay_min": 9.0,
+       "delay_max": 9.0,
+       "trips": 480,
+       "undetected_harmful": 0,
+       "undetected_extra_min_median": 0.0,
+       "undetected_extra_min_max": 0
+      },
+      {
+       "onset_h": 21,
+       "n": 480,
+       "detected": 480,
+       "early": 0,
+       "delay_min": 9.0,
+       "delay_max": 9.0,
+       "trips": 480,
+       "undetected_harmful": 0,
+       "undetected_extra_min_median": 0.0,
+       "undetected_extra_min_max": 0
+      }
+     ],
+     "n": 2880,
+     "detected": 2880,
+     "rate": 1.0,
+     "delay_min": 9.0,
+     "delay_max": 9.0,
+     "trips": 2880,
+     "undetected": 0,
+     "undetected_harmful": 0,
+     "undetected_extra_min_max": 0
+    }
+   }
+  },
+  "with directional check": {
+   "false_fallbacks_nofault": 0,
+   "faults": {
+    "stuck output": {
+     "by_onset": [
+      {
+       "onset_h": 3,
+       "n": 480,
+       "detected": 480,
+       "early": 0,
+       "delay_min": 9.0,
+       "delay_max": 9.0,
+       "trips": 0,
+       "undetected_harmful": 0,
+       "undetected_extra_min_median": 0.0,
+       "undetected_extra_min_max": 0
+      },
+      {
+       "onset_h": 9,
+       "n": 480,
+       "detected": 480,
+       "early": 0,
+       "delay_min": 9.0,
+       "delay_max": 9.0,
+       "trips": 0,
+       "undetected_harmful": 0,
+       "undetected_extra_min_median": 0.0,
+       "undetected_extra_min_max": 0
+      },
+      {
+       "onset_h": 12,
+       "n": 480,
+       "detected": 480,
+       "early": 0,
+       "delay_min": 9.0,
+       "delay_max": 9.0,
+       "trips": 0,
+       "undetected_harmful": 0,
+       "undetected_extra_min_median": 0.0,
+       "undetected_extra_min_max": 0
+      },
+      {
+       "onset_h": 15,
+       "n": 480,
+       "detected": 480,
+       "early": 0,
+       "delay_min": 9.0,
+       "delay_max": 9.0,
+       "trips": 0,
+       "undetected_harmful": 0,
+       "undetected_extra_min_median": 0.0,
+       "undetected_extra_min_max": 0
+      },
+      {
+       "onset_h": 18,
+       "n": 480,
+       "detected": 480,
+       "early": 0,
+       "delay_min": 9.0,
+       "delay_max": 9.0,
+       "trips": 0,
+       "undetected_harmful": 0,
+       "undetected_extra_min_median": 0.0,
+       "undetected_extra_min_max": 0
+      },
+      {
+       "onset_h": 21,
+       "n": 480,
+       "detected": 480,
+       "early": 0,
+       "delay_min": 9.0,
+       "delay_max": 9.0,
+       "trips": 0,
+       "undetected_harmful": 0,
+       "undetected_extra_min_median": 0.0,
+       "undetected_extra_min_max": 0
+      }
+     ],
+     "n": 2880,
+     "detected": 2880,
+     "rate": 1.0,
+     "delay_min": 9.0,
+     "delay_max": 9.0,
+     "trips": 0,
+     "undetected": 0,
+     "undetected_harmful": 0,
+     "undetected_extra_min_max": 0
+    },
+    "erratic output": {
+     "by_onset": [
+      {
+       "onset_h": 3,
+       "n": 480,
+       "detected": 434,
+       "early": 0,
+       "delay_min": 9.0,
+       "delay_max": 29.0,
+       "trips": 0,
+       "undetected_harmful": 0,
+       "undetected_extra_min_median": 0.0,
+       "undetected_extra_min_max": 0
+      },
+      {
+       "onset_h": 9,
+       "n": 480,
+       "detected": 438,
+       "early": 0,
+       "delay_min": 9.0,
+       "delay_max": 29.0,
+       "trips": 0,
+       "undetected_harmful": 0,
+       "undetected_extra_min_median": 0.0,
+       "undetected_extra_min_max": 0
+      },
+      {
+       "onset_h": 12,
+       "n": 480,
+       "detected": 478,
+       "early": 0,
+       "delay_min": 9.0,
+       "delay_max": 29.0,
+       "trips": 0,
+       "undetected_harmful": 0,
+       "undetected_extra_min_median": 0.0,
+       "undetected_extra_min_max": 0
+      },
+      {
+       "onset_h": 15,
+       "n": 480,
+       "detected": 480,
+       "early": 0,
+       "delay_min": 9.0,
+       "delay_max": 27.0,
+       "trips": 0,
+       "undetected_harmful": 0,
+       "undetected_extra_min_median": 0.0,
+       "undetected_extra_min_max": 0
+      },
+      {
+       "onset_h": 18,
+       "n": 480,
+       "detected": 445,
+       "early": 0,
+       "delay_min": 9.0,
+       "delay_max": 29.0,
+       "trips": 0,
+       "undetected_harmful": 0,
+       "undetected_extra_min_median": 0.0,
+       "undetected_extra_min_max": 0
+      },
+      {
+       "onset_h": 21,
+       "n": 480,
+       "detected": 441,
+       "early": 0,
+       "delay_min": 9.0,
+       "delay_max": 29.0,
+       "trips": 0,
+       "undetected_harmful": 0,
+       "undetected_extra_min_median": 0.0,
+       "undetected_extra_min_max": 0
+      }
+     ],
+     "n": 2880,
+     "detected": 2716,
+     "rate": 0.9430555555555555,
+     "delay_min": 9.0,
+     "delay_max": 29.0,
+     "trips": 0,
+     "undetected": 164,
+     "undetected_harmful": 0,
+     "undetected_extra_min_max": 0
+    },
+    "NaN output": {
+     "by_onset": [
+      {
+       "onset_h": 3,
+       "n": 480,
+       "detected": 480,
+       "early": 0,
+       "delay_min": 9.0,
+       "delay_max": 9.0,
+       "trips": 0,
+       "undetected_harmful": 0,
+       "undetected_extra_min_median": 0.0,
+       "undetected_extra_min_max": 0
+      },
+      {
+       "onset_h": 9,
+       "n": 480,
+       "detected": 480,
+       "early": 0,
+       "delay_min": 9.0,
+       "delay_max": 9.0,
+       "trips": 0,
+       "undetected_harmful": 0,
+       "undetected_extra_min_median": 0.0,
+       "undetected_extra_min_max": 0
+      },
+      {
+       "onset_h": 12,
+       "n": 480,
+       "detected": 480,
+       "early": 0,
+       "delay_min": 9.0,
+       "delay_max": 9.0,
+       "trips": 0,
+       "undetected_harmful": 0,
+       "undetected_extra_min_median": 0.0,
+       "undetected_extra_min_max": 0
+      },
+      {
+       "onset_h": 15,
+       "n": 480,
+       "detected": 480,
+       "early": 0,
+       "delay_min": 9.0,
+       "delay_max": 9.0,
+       "trips": 0,
+       "undetected_harmful": 0,
+       "undetected_extra_min_median": 0.0,
+       "undetected_extra_min_max": 0
+      },
+      {
+       "onset_h": 18,
+       "n": 480,
+       "detected": 480,
+       "early": 0,
+       "delay_min": 9.0,
+       "delay_max": 9.0,
+       "trips": 0,
+       "undetected_harmful": 0,
+       "undetected_extra_min_median": 0.0,
+       "undetected_extra_min_max": 0
+      },
+      {
+       "onset_h": 21,
+       "n": 480,
+       "detected": 480,
+       "early": 0,
+       "delay_min": 9.0,
+       "delay_max": 9.0,
+       "trips": 0,
+       "undetected_harmful": 0,
+       "undetected_extra_min_median": 0.0,
+       "undetected_extra_min_max": 0
+      }
+     ],
+     "n": 2880,
+     "detected": 2880,
+     "rate": 1.0,
+     "delay_min": 9.0,
+     "delay_max": 9.0,
+     "trips": 0,
+     "undetected": 0,
+     "undetected_harmful": 0,
+     "undetected_extra_min_max": 0
+    },
+    "sign inversion": {
+     "by_onset": [
+      {
+       "onset_h": 3,
+       "n": 480,
+       "detected": 370,
+       "early": 0,
+       "delay_min": 17.0,
+       "delay_max": 29.0,
+       "trips": 0,
+       "undetected_harmful": 1,
+       "undetected_extra_min_median": 1.0,
+       "undetected_extra_min_max": 1
+      },
+      {
+       "onset_h": 9,
+       "n": 480,
+       "detected": 441,
+       "early": 0,
+       "delay_min": 18.0,
+       "delay_max": 29.0,
+       "trips": 0,
+       "undetected_harmful": 3,
+       "undetected_extra_min_median": 7.0,
+       "undetected_extra_min_max": 7
+      },
+      {
+       "onset_h": 12,
+       "n": 480,
+       "detected": 480,
+       "early": 0,
+       "delay_min": 9.0,
+       "delay_max": 13.0,
+       "trips": 0,
+       "undetected_harmful": 0,
+       "undetected_extra_min_median": 0.0,
+       "undetected_extra_min_max": 0
+      },
+      {
+       "onset_h": 15,
+       "n": 480,
+       "detected": 480,
+       "early": 0,
+       "delay_min": 9.0,
+       "delay_max": 12.0,
+       "trips": 0,
+       "undetected_harmful": 0,
+       "undetected_extra_min_median": 0.0,
+       "undetected_extra_min_max": 0
+      },
+      {
+       "onset_h": 18,
+       "n": 480,
+       "detected": 471,
+       "early": 0,
+       "delay_min": 15.0,
+       "delay_max": 25.0,
+       "trips": 0,
+       "undetected_harmful": 0,
+       "undetected_extra_min_median": 0.0,
+       "undetected_extra_min_max": 0
+      },
+      {
+       "onset_h": 21,
+       "n": 480,
+       "detected": 447,
+       "early": 0,
+       "delay_min": 14.0,
+       "delay_max": 25.0,
+       "trips": 0,
+       "undetected_harmful": 0,
+       "undetected_extra_min_median": 0.0,
+       "undetected_extra_min_max": 0
+      }
+     ],
+     "n": 2880,
+     "detected": 2689,
+     "rate": 0.9336805555555555,
+     "delay_min": 9.0,
+     "delay_max": 29.0,
+     "trips": 0,
+     "undetected": 191,
+     "undetected_harmful": 4,
+     "undetected_extra_min_max": 7
+    },
+    "V-sensor stuck at 1.08 pu": {
+     "by_onset": [
+      {
+       "onset_h": 3,
+       "n": 480,
+       "detected": 480,
+       "early": 0,
+       "delay_min": 9.0,
+       "delay_max": 9.0,
+       "trips": 480,
+       "undetected_harmful": 0,
+       "undetected_extra_min_median": 0.0,
+       "undetected_extra_min_max": 0
+      },
+      {
+       "onset_h": 9,
+       "n": 480,
+       "detected": 480,
+       "early": 0,
+       "delay_min": 9.0,
+       "delay_max": 9.0,
+       "trips": 480,
+       "undetected_harmful": 0,
+       "undetected_extra_min_median": 0.0,
+       "undetected_extra_min_max": 0
+      },
+      {
+       "onset_h": 12,
+       "n": 480,
+       "detected": 480,
+       "early": 0,
+       "delay_min": 9.0,
+       "delay_max": 9.0,
+       "trips": 480,
+       "undetected_harmful": 0,
+       "undetected_extra_min_median": 0.0,
+       "undetected_extra_min_max": 0
+      },
+      {
+       "onset_h": 15,
+       "n": 480,
+       "detected": 480,
+       "early": 0,
+       "delay_min": 9.0,
+       "delay_max": 9.0,
+       "trips": 480,
+       "undetected_harmful": 0,
+       "undetected_extra_min_median": 0.0,
+       "undetected_extra_min_max": 0
+      },
+      {
+       "onset_h": 18,
+       "n": 480,
+       "detected": 480,
+       "early": 0,
+       "delay_min": 9.0,
+       "delay_max": 9.0,
+       "trips": 480,
+       "undetected_harmful": 0,
+       "undetected_extra_min_median": 0.0,
+       "undetected_extra_min_max": 0
+      },
+      {
+       "onset_h": 21,
+       "n": 480,
+       "detected": 480,
+       "early": 0,
+       "delay_min": 9.0,
+       "delay_max": 9.0,
+       "trips": 480,
+       "undetected_harmful": 0,
+       "undetected_extra_min_median": 0.0,
+       "undetected_extra_min_max": 0
+      }
+     ],
+     "n": 2880,
+     "detected": 2880,
+     "rate": 1.0,
+     "delay_min": 9.0,
+     "delay_max": 9.0,
+     "trips": 2880,
+     "undetected": 0,
+     "undetected_harmful": 0,
+     "undetected_extra_min_max": 0
+    }
+   }
+  }
+ },
+ "fault_grid_meta": {
+  "onsets_h": [
+   3,
+   9,
+   12,
+   15,
+   18,
+   21
+  ],
+  "duration_min": 30,
+  "policies": 10,
+  "scenarios": 48
+ },
+ "stability": {
+  "Sp": 0.07680672550701928,
+  "Sq": 0.06219088681103657,
+  "limit_unfiltered": 1.0,
+  "limit_filtered": 4.88235294117647,
+  "per_family": {
+   "warmf": [
+    {
+     "seed": 1,
+     "max": 4.173982525731515,
+     "p99": 3.5257447891383613,
+     "median": 0.5779741086792101,
+     "frac_gt1": 0.1984085648148148,
+     "frac_gt_lim": 0.0,
+     "min": -0.5199218620147195
+    },
+    {
+     "seed": 2,
+     "max": 3.9094301590417224,
+     "p99": 3.382799465196453,
+     "median": 0.8090561742624953,
+     "frac_gt1": 0.4087528935185185,
+     "frac_gt_lim": 0.0,
+     "min": -0.9784059172361648
+    },
+    {
+     "seed": 3,
+     "max": 2.310173322194493,
+     "p99": 1.9049341826818398,
+     "median": 0.595534676527691,
+     "frac_gt1": 0.1436053240740741,
+     "frac_gt_lim": 0.0,
+     "min": -0.6759949358113051
+    },
+    {
+     "seed": 4,
+     "max": 6.173251886885284,
+     "p99": 4.419251293301744,
+     "median": 0.7860003082413224,
+     "frac_gt1": 0.41500289351851855,
+     "frac_gt_lim": 0.005295138888888889,
+     "min": -0.2711153374238163
+    },
+    {
+     "seed": 5,
+     "max": 1.9098676695368715,
+     "p99": 1.6035261125416247,
+     "median": 0.6715976568882434,
+     "frac_gt1": 0.15325520833333334,
+     "frac_gt_lim": 0.0,
+     "min": -0.4074835972189709
+    },
+    {
+     "seed": 6,
+     "max": 2.8924103497284968,
+     "p99": 2.487995814359994,
+     "median": 0.8158455667660007,
+     "frac_gt1": 0.3678096064814815,
+     "frac_gt_lim": 0.0,
+     "min": -0.3326925402246339
+    },
+    {
+     "seed": 7,
+     "max": 2.2881729902788193,
+     "p99": 1.9440077662414625,
+     "median": 0.7385629884778304,
+     "frac_gt1": 0.2702980324074074,
+     "frac_gt_lim": 0.0,
+     "min": -1.414289562162587
+    },
+    {
+     "seed": 8,
+     "max": 3.913326962012051,
+     "p99": 2.99562205617719,
+     "median": 1.0397818622895816,
+     "frac_gt1": 0.5286168981481482,
+     "frac_gt_lim": 0.0,
+     "min": -1.0021933932204132
+    },
+    {
+     "seed": 9,
+     "max": 3.8322544143545825,
+     "p99": 2.550375789811207,
+     "median": 0.6636188966101091,
+     "frac_gt1": 0.23984375,
+     "frac_gt_lim": 0.0,
+     "min": -0.300655948999192
+    },
+    {
+     "seed": 10,
+     "max": 2.8149412399529363,
+     "p99": 2.49175472615372,
+     "median": 1.0732206165269171,
+     "frac_gt1": 0.5474247685185185,
+     "frac_gt_lim": 0.0,
+     "min": -1.0009513900849654
+    }
+   ],
+   "warm": [
+    {
+     "seed": 1,
+     "max": 3.9715849123200093,
+     "p99": 2.6273122329173986,
+     "median": 0.7051776790290578,
+     "frac_gt1": 0.18388310185185186,
+     "frac_gt_lim": 0.0,
+     "min": 0.16916325367214438
+    },
+    {
+     "seed": 2,
+     "max": 2.997841794778902,
+     "p99": 2.5619086531019413,
+     "median": 0.9009160450138689,
+     "frac_gt1": 0.4015480324074074,
+     "frac_gt_lim": 0.0,
+     "min": -2.701428727983324
+    },
+    {
+     "seed": 3,
+     "max": 2.8701108654290417,
+     "p99": 2.3447176377614194,
+     "median": 0.7407591743154311,
+     "frac_gt1": 0.31300636574074076,
+     "frac_gt_lim": 0.0,
+     "min": 0.08930686987372237
+    },
+    {
+     "seed": 4,
+     "max": 3.2962874194466982,
+     "p99": 2.8041847584939226,
+     "median": 0.8391190936127706,
+     "frac_gt1": 0.30850694444444443,
+     "frac_gt_lim": 0.0,
+     "min": -0.3532447984973763
+    },
+    {
+     "seed": 5,
+     "max": 4.261551998461441,
+     "p99": 3.117799710848707,
+     "median": 0.6472721989113019,
+     "frac_gt1": 0.19483506944444445,
+     "frac_gt_lim": 0.0,
+     "min": -0.5530168049592321
+    },
+    {
+     "seed": 6,
+     "max": 3.1272924037485375,
+     "p99": 2.757276051319081,
+     "median": 0.8051458665321497,
+     "frac_gt1": 0.39361979166666666,
+     "frac_gt_lim": 0.0,
+     "min": 0.13091314065226306
+    },
+    {
+     "seed": 7,
+     "max": 3.8802741508846412,
+     "p99": 3.1903717418674122,
+     "median": 0.7124615775392054,
+     "frac_gt1": 0.28716724537037036,
+     "frac_gt_lim": 0.0,
+     "min": -2.9525321881437296
+    },
+    {
+     "seed": 8,
+     "max": 2.873793224368025,
+     "p99": 2.40183865549757,
+     "median": 0.8506930809100303,
+     "frac_gt1": 0.3935619212962963,
+     "frac_gt_lim": 0.0,
+     "min": -0.21236645189624362
+    },
+    {
+     "seed": 9,
+     "max": 4.047795795186325,
+     "p99": 3.0016667735107463,
+     "median": 0.5936337923775215,
+     "frac_gt1": 0.25202546296296297,
+     "frac_gt_lim": 0.0,
+     "min": -0.2612320253292706
+    },
+    {
+     "seed": 10,
+     "max": 2.991715990446492,
+     "p99": 2.904114346726179,
+     "median": 0.7338355834499537,
+     "frac_gt1": 0.2654224537037037,
+     "frac_gt_lim": 0.0,
+     "min": -0.615115092665699
+    }
+   ]
+  }
+ }
+}

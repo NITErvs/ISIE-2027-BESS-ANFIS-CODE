@@ -1,0 +1,27 @@
+{
+ "fitness": {
+  "without filter": {
+   "median_s": 0.1898354534999953,
+   "min_s": 0.1623907190000864,
+   "q1_s": 0.1846036492498797,
+   "q3_s": 0.1982476224999914,
+   "reps": 30
+  },
+  "with filter (alpha 0.34)": {
+   "median_s": 0.18748348849999275,
+   "min_s": 0.16342945699989286,
+   "q1_s": 0.17842740049991335,
+   "q3_s": 0.19569096725007284,
+   "reps": 30
+  }
+ },
+ "overhead_pct_median_of_pairs": -1.8037385726834332,
+ "overhead_pct_of_minima": 0.6396535505245993,
+ "steps_per_evaluation": 115200,
+ "branches": 32,
+ "machine": {
+  "cpu": "x86_64",
+  "cores": 2,
+  "python": "3.13.18"
+ }
+}

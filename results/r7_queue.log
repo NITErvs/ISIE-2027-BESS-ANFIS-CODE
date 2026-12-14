@@ -1,0 +1,41 @@
+2026-12-11 11:48:41  warmf40k PSO seed 1: train J 29.3162, selected val J 20.5633, 442 s
+2026-12-11 11:56:06  warmf40k PSO seed 2: train J 29.3809, selected val J 20.7569, 445 s
+2026-12-11 12:03:27  warmf40k PSO seed 3: train J 29.4159, selected val J 20.8101, 442 s
+2026-12-11 12:10:52  warmf40k PSO seed 4: train J 29.2743, selected val J 20.5209, 445 s
+2026-12-11 12:18:15  warmf40k PSO seed 5: train J 29.3169, selected val J 20.6225, 443 s
+2026-12-11 12:25:38  warmf40k PSO seed 6: train J 29.3442, selected val J 20.7023, 443 s
+2026-12-11 12:33:00  warmf40k PSO seed 7: train J 29.2990, selected val J 20.4679, 442 s
+2026-12-11 12:40:27  warmf40k PSO seed 8: train J 29.4188, selected val J 20.5518, 446 s
+2026-12-11 12:47:50  warmf40k PSO seed 9: train J 29.3152, selected val J 20.6338, 443 s
+2026-12-11 12:55:12  warmf40k PSO seed 10: train J 29.3325, selected val J 20.4840, 442 s
+2026-12-11 13:00:55  droop (soc) seed 1 done
+2026-12-11 13:06:40  droop (soc) seed 2 done
+2026-12-11 13:12:27  droop (soc) seed 3 done
+2026-12-11 13:18:10  droop (soc) seed 4 done
+2026-12-11 13:23:54  droop (soc) seed 5 done
+2026-12-11 13:30:35  droop (soc) seed 6 done
+2026-12-11 13:36:17  droop (soc) seed 7 done
+2026-12-11 13:41:57  droop (soc) seed 8 done
+2026-12-11 13:47:39  droop (soc) seed 9 done
+2026-12-11 13:53:24  droop (soc) seed 10 done
+2026-12-11 14:00:41  warmf40kp90 PSO seed 1: train J 29.6382, selected val J 20.9070, 438 s
+2026-12-11 14:07:58  warmf40kp90 PSO seed 2: train J 29.6277, selected val J 20.8151, 436 s
+2026-12-11 14:15:15  warmf40kp90 PSO seed 3: train J 29.5749, selected val J 20.7613, 437 s
+2026-12-11 14:22:31  warmf40kp90 PSO seed 4: train J 29.5516, selected val J 20.7801, 436 s
+2026-12-11 14:29:48  warmf40kp90 PSO seed 5: train J 29.5845, selected val J 20.8713, 436 s
+2026-12-11 14:37:07  coldf40k PSO seed 1: train J 29.6296, selected val J 20.8659, 439 s
+2026-12-11 14:44:27  coldf40k PSO seed 2: train J 29.9228, selected val J 21.3231, 440 s
+2026-12-11 14:51:43  coldf40k PSO seed 3: train J 29.6707, selected val J 20.9528, 436 s
+2026-12-11 14:59:00  coldf40k PSO seed 4: train J 29.9619, selected val J 21.2052, 437 s
+2026-12-11 15:06:19  coldf40k PSO seed 5: train J 29.7713, selected val J 20.9587, 439 s
+2026-12-11 15:07:25  warmfv10 PSO seed 1: train J 29.8466, selected val J 20.9768, 66 s
+2026-12-11 15:08:31  warmfv10 PSO seed 2: train J 29.7899, selected val J 20.8891, 66 s
+2026-12-11 15:09:37  warmfv10 PSO seed 3: train J 30.6662, selected val J 21.8159, 66 s
+2026-12-11 15:10:42  warmfv10 PSO seed 4: train J 30.0055, selected val J 21.2787, 66 s
+2026-12-11 15:11:48  warmfv10 PSO seed 5: train J 30.0691, selected val J 21.3335, 66 s
+2026-12-11 15:12:54  warmfv40 PSO seed 1: train J 30.1300, selected val J 21.3667, 66 s
+2026-12-11 15:14:00  warmfv40 PSO seed 2: train J 30.3257, selected val J 21.3405, 66 s
+2026-12-11 15:15:06  warmfv40 PSO seed 3: train J 29.9785, selected val J 21.1916, 66 s
+2026-12-11 15:16:12  warmfv40 PSO seed 4: train J 30.0297, selected val J 21.1904, 66 s
+2026-12-11 15:17:18  warmfv40 PSO seed 5: train J 30.4778, selected val J 21.4474, 66 s
+2026-12-11 15:17:18  queue finished

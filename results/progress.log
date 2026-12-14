@@ -77,3 +77,83 @@
 2026-12-02 15:50:02  long MPA seed 2: train J 32.5513, selected val J 22.4551, 2934 s
 2026-12-02 16:39:52  long MPA seed 3: train J 31.0814, selected val J 22.3024, 2989 s
 2026-12-02 16:39:52  queue finished
+2026-12-03 02:38:48  linc PSO seed 1: train J 30.4162, selected val J 20.9897, 2269 s
+2026-12-03 03:02:25  linc PSO seed 2: train J 30.5161, selected val J 20.8503, 1416 s
+2026-12-03 03:22:09  droopsoc: parallel process started (seeds 1-5, budget 6000)
+2026-12-03 03:28:33  linc PSO seed 3: train J 30.0969, selected val J 20.6445, 1569 s
+2026-12-03 03:49:21  droop (soc) seed 1: train J 30.4242, selected val J 21.5642, 1632 s
+2026-12-03 03:50:07  droopsoc: parallel process stopped after seed 1 (oversubscribed cores); seeds 2-5 back in the main queue
+2026-12-03 04:01:17  linc PSO seed 4: train J 30.2302, selected val J 20.7742, 1964 s
+2026-12-03 04:16:11  droop (soc) seed 2 done
+2026-12-03 04:30:28  droop (soc) seed 3 done
+2026-12-03 04:45:17  droop (soc) seed 4 done
+2026-12-03 04:59:11  droop (soc) seed 5 done
+2026-12-03 05:23:10  linc PSO seed 5: train J 30.3414, selected val J 21.0126, 1439 s
+2026-12-03 05:47:21  linc PSO seed 6: train J 30.8692, selected val J 21.3553, 1451 s
+2026-12-03 06:11:46  linc PSO seed 7: train J 30.2968, selected val J 20.9675, 1465 s
+2026-12-03 06:35:55  linc PSO seed 8: train J 30.1501, selected val J 20.6398, 1449 s
+2026-12-03 07:00:54  linc PSO seed 9: train J 30.1805, selected val J 20.5491, 1499 s
+2026-12-03 07:25:23  linc PSO seed 10: train J 30.2865, selected val J 20.7341, 1469 s
+2026-12-03 07:25:23  queue finished
+2026-12-10 00:27:25  warmf PSO seed 1: train J 29.9546, selected val J 21.2600, 579 s
+2026-12-10 00:36:53  warmf PSO seed 2: train J 30.2024, selected val J 21.5228, 568 s
+2026-12-10 00:46:15  lincf PSO seed 1: train J 30.1615, selected val J 20.6523, 562 s
+2026-12-10 00:55:46  lincf PSO seed 2: train J 30.4815, selected val J 20.9469, 571 s
+2026-12-10 01:05:22  linf PSO seed 1: train J 29.0869, selected val J 19.3637, 576 s
+2026-12-10 01:15:07  linf PSO seed 2: train J 28.6895, selected val J 19.4813, 586 s
+2026-12-10 01:24:36  nosohf PSO seed 1: train J 29.7110, selected val J 20.8253, 569 s
+2026-12-10 01:33:54  nosohf PSO seed 2: train J 29.7057, selected val J 20.9626, 557 s
+2026-12-10 01:43:09  noff PSO seed 1: train J 30.1139, selected val J 21.5118, 555 s
+2026-12-10 01:52:50  noff PSO seed 2: train J 29.9992, selected val J 21.2478, 581 s
+2026-12-10 02:02:15  warmf PSO seed 3: train J 30.3683, selected val J 21.4988, 565 s
+2026-12-10 02:11:38  warmf PSO seed 4: train J 29.8059, selected val J 21.0838, 563 s
+2026-12-10 02:21:04  lincf PSO seed 3: train J 30.0336, selected val J 20.7584, 566 s
+2026-12-10 02:30:20  lincf PSO seed 4: train J 29.9904, selected val J 20.4936, 556 s
+2026-12-10 02:39:36  linf PSO seed 3: train J 28.5852, selected val J 19.2303, 556 s
+2026-12-10 02:49:10  linf PSO seed 4: train J 28.8485, selected val J 19.3079, 574 s
+2026-12-10 02:58:47  nosohf PSO seed 3: train J 29.7856, selected val J 20.9379, 577 s
+2026-12-10 03:08:13  nosohf PSO seed 4: train J 29.7258, selected val J 20.9975, 566 s
+2026-12-10 03:17:47  noff PSO seed 3: train J 29.9199, selected val J 20.9508, 574 s
+2026-12-10 03:27:15  noff PSO seed 4: train J 30.1558, selected val J 21.3752, 567 s
+2026-12-10 03:36:44  warmf PSO seed 5: train J 30.1175, selected val J 21.5094, 569 s
+2026-12-10 03:46:10  warmf PSO seed 6: train J 30.0414, selected val J 21.3018, 565 s
+2026-12-10 03:55:31  lincf PSO seed 5: train J 30.4151, selected val J 20.9226, 561 s
+2026-12-10 04:04:56  lincf PSO seed 6: train J 30.5931, selected val J 21.0371, 565 s
+2026-12-10 04:14:18  linf PSO seed 5: train J 28.4905, selected val J 19.0961, 562 s
+2026-12-10 04:23:55  linf PSO seed 6: train J 28.7827, selected val J 19.4016, 577 s
+2026-12-10 04:33:24  nosohf PSO seed 5: train J 29.7411, selected val J 20.8678, 569 s
+2026-12-10 04:42:43  noff PSO seed 5: train J 29.9268, selected val J 21.0611, 559 s
+2026-12-10 04:52:04  warmf PSO seed 7: train J 29.9568, selected val J 21.2220, 561 s
+2026-12-10 05:01:23  warmf PSO seed 8: train J 30.0519, selected val J 21.3525, 559 s
+2026-12-10 05:10:43  lincf PSO seed 7: train J 30.1547, selected val J 20.8934, 560 s
+2026-12-10 05:20:23  lincf PSO seed 8: train J 30.0458, selected val J 20.6339, 580 s
+2026-12-10 05:29:45  linf PSO seed 7: train J 28.5409, selected val J 18.9219, 562 s
+2026-12-10 05:39:11  linf PSO seed 8: train J 28.6193, selected val J 18.9868, 566 s
+2026-12-10 05:48:32  warmf PSO seed 9: train J 30.4027, selected val J 21.2619, 561 s
+2026-12-10 05:57:53  warmf PSO seed 10: train J 29.8426, selected val J 21.1160, 561 s
+2026-12-10 06:07:24  lincf PSO seed 9: train J 30.0950, selected val J 20.8623, 571 s
+2026-12-10 06:16:56  lincf PSO seed 10: train J 30.1839, selected val J 20.9083, 572 s
+2026-12-10 06:26:24  linf PSO seed 9: train J 28.8277, selected val J 19.4575, 568 s
+2026-12-10 06:35:44  linf PSO seed 10: train J 28.5310, selected val J 19.2043, 560 s
+2026-12-10 06:35:44  queue finished
+2026-12-11 10:32:45  tlw185f PSO seed 1: train J 29.5806, selected val J 20.7933, 66 s
+2026-12-11 10:33:51  tlw185f PSO seed 2: train J 29.2345, selected val J 20.5921, 66 s
+2026-12-11 10:34:59  tlw185f PSO seed 3: train J 29.7454, selected val J 21.1695, 68 s
+2026-12-11 10:36:06  tlw185f PSO seed 4: train J 29.4966, selected val J 20.9154, 67 s
+2026-12-11 10:37:13  tlw185f PSO seed 5: train J 29.3820, selected val J 20.8487, 67 s
+2026-12-11 10:38:20  tlw121f PSO seed 1: train J 31.7601, selected val J 22.2543, 67 s
+2026-12-11 10:39:27  tlw121f PSO seed 2: train J 31.6953, selected val J 21.9854, 67 s
+2026-12-11 10:40:36  tlw121f PSO seed 3: train J 32.0067, selected val J 22.2281, 70 s
+2026-12-11 10:41:44  tlw121f PSO seed 4: train J 31.8674, selected val J 22.2327, 68 s
+2026-12-11 10:42:51  tlw121f PSO seed 5: train J 31.8224, selected val J 22.1801, 67 s
+2026-12-11 10:43:46  droop (base) seed 6 done
+2026-12-11 10:44:40  droop (base) seed 7 done
+2026-12-11 10:45:34  droop (base) seed 8 done
+2026-12-11 10:46:27  droop (base) seed 9 done
+2026-12-11 10:47:20  droop (base) seed 10 done
+2026-12-11 10:48:21  droop (soc) seed 6 done
+2026-12-11 10:49:14  droop (soc) seed 7 done
+2026-12-11 10:50:06  droop (soc) seed 8 done
+2026-12-11 10:50:59  droop (soc) seed 9 done
+2026-12-11 10:51:51  droop (soc) seed 10 done
+2026-12-11 10:51:51  queue finished

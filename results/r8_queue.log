@@ -1,0 +1,11 @@
+2026-12-11 21:34:29  warmf40kg PSO seed 1: train J 29.3981, selected val J 20.6729, 5358 s
+2026-12-11 22:48:35  warmf40kg PSO seed 2: train J 29.4084, selected val J 20.6240, 4447 s
+2026-12-12 00:00:25  warmf40kg PSO seed 3: train J 29.5269, selected val J 20.8515, 4309 s
+2026-12-12 01:13:03  warmf40kg PSO seed 4: train J 29.3825, selected val J 20.5247, 4358 s
+2026-12-12 02:25:17  warmf40kg PSO seed 5: train J 29.3449, selected val J 20.6496, 4334 s
+2026-12-12 03:37:55  warmf40kg PSO seed 6: train J 29.2981, selected val J 20.7164, 4359 s
+2026-12-12 04:50:25  warmf40kg PSO seed 7: train J 29.3865, selected val J 20.5771, 4349 s
+2026-12-12 06:03:20  warmf40kg PSO seed 8: train J 29.3502, selected val J 20.4861, 4375 s
+2026-12-12 07:15:49  warmf40kg PSO seed 9: train J 29.3960, selected val J 20.5765, 4349 s
+2026-12-12 08:28:56  warmf40kg PSO seed 10: train J 29.4312, selected val J 20.6321, 4387 s
+2026-12-12 08:28:56  queue finished
