@@ -1,0 +1,7 @@
+\section{Conclusions}
+On the IEEE 33-bus feeder, an ANFIS policy refined by PSO with its output filter in the training loop beat a voltage-only droop tuned by the same search, mainly by managing the SOC, but did not differ from a SOC-restoring droop, which reached $98.4\,\%$ of the oracle's cost reduction, has the structure of the optimal step policy and generalized better under strongly heterogeneous loads. The output filter is needed for stability. The TLW price lengthened the service life from $16.9$ to $19.0$ years against the unscaled linear cost through its level rather than its state dependence; the SOH input did not pay off. With a directional check, the escalation caught every stuck, non-finite and sensor fault and $93.4\,\%$ of the sign inversions, with no false alarm.
+
+The study is limited to one feeder with synthetic loads, a quasi-static model, illustrative TLW parameters and no DRL baseline; the oracle is not a certified bound. Future work will bound what any causal controller can gain by information-relaxation duality, fit the TLW law to fleet data, retrain on measured loads and test the controller in hardware-in-the-loop. The code, trained policies, search bounds and results are archived at \url{https://doi.org/10.5281/zenodo.24764730}.
+
+\section*{Acknowledgment}
+The author used Claude (Anthropic) to write and test the code and to draft and edit the text, figures and tables; the author conceptualized, directed, corrected and checked the work.

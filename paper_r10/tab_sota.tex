@@ -1,0 +1,23 @@
+\begin{table}[!t]
+\centering
+\caption{Comparison with related works}
+\label{tab:sota}
+\footnotesize
+\setlength{\tabcolsep}{1.5pt}
+\begin{tabular*}{\columnwidth}{@{}l@{\extracolsep{\fill}} *{12}{c}@{}}
+\toprule
+Ref. & \cite{moradi2023dmpc} & \cite{tang2025central} & \cite{chen2023shield} & \cite{zhong2025lifetime} & \cite{irl2024safe} & \cite{ravajiri2026safe} & \cite{rodriguez2023flc} & \cite{sia2025sizing} & \cite{mushref2025hawk} & \cite{he2026icesep} & \cite{he2021marginal} & Ours \\
+Year & '23 & '25 & '23 & '25 & '24 & '26 & '23 & '25 & '25 & '26 & '21 & -- \\
+\midrule
+A & \yes & \yes & \yes & \yes & \yes & \no & \no & \yes & \prt & \yes & \na & \yes \\
+B & \yes & \yes & \yes & \yes & \yes & \no & \no & \yes & \yes & \yes & \na & \yes \\
+C & \no & \no & \no & \no & \no & \no & \yes & \yes & \yes & \no & \na & \yes \\
+D & \no & \no & \no & \no & \no & \no & \yes & \no & \yes & \no & \na & \yes \\
+E & \no & \yes & \no & \yes & \no & \yes & \yes & \prt & \no & \no & \yes & \yes \\
+F & \no & \no & \no & \no & \no & \no & \no & \no & \no & \no & \prt & \yes \\
+G & \no & \no & \yes & \no & \yes & \yes & \no & \no & \no & \no & \na & \yes \\
+H & \no & \no & \no & \no & \no & \no & \no & \no & \no & \no & \na & \yes \\
+\bottomrule
+\end{tabular*}
+\par\vspace{2pt}\parbox{\columnwidth}{\scriptsize A: BESS on a distribution feeder; B: voltage support; C: fuzzy or neuro-fuzzy policy; D: metaheuristic tuning; E: aging or SOH in the decision; F: bounded-support lifetime cost; G: output safety layer; H: independent utility trip. \yes: covered; \prt: partially; \no: not covered; \na: not applicable.}
+\end{table}

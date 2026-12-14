@@ -1,0 +1,7 @@
+\section{Conclusions}
+On the IEEE 33-bus feeder and at equal search budget, a 13-parameter droop with an SOC-restoring term matched a 324-parameter ANFIS among reactive policies ($98.3\,\%$ of the oracle's cost reduction, against $99.7\,\%$ for a forecast-based MPC), as the droop-plus-offset structure of the optimal step policy suggests. The ANFIS paid off only with a budget scaled to its size and a start from the droop ($99.1\,\%$, longer life); it then raised its loop gain past the small-signal limit, and a penalty on that gain in training kept it within the limit at no significant cost ($99.0\,\%$). The degradation price acts through its level; the directional check raised the detected sign inversions to $93.4\,\%$ without false alarms.
+
+The study is limited to one feeder with synthetic loads, whose smooth profiles may favor low-order rules, a quasi-static model without protection coordination, illustrative TLW parameters and no DRL baseline; the oracle is not a certified bound. Future work will bound the gain of any causal controller by information-relaxation duality, fit the TLW law to fleet data and test on measured loads. The code, trained policies, search bounds and results are archived at \url{https://doi.org/10.5281/zenodo.24764730}.
+
+\section*{Acknowledgment}
+The author used Claude (Anthropic) to write and test the code and to draft and edit the text, figures and tables; the author conceptualized, directed, corrected and checked the work.

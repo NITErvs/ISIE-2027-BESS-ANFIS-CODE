@@ -1,0 +1,30 @@
+\section{Health Core and Bounded-Lifetime Degradation Cost}
+\label{sec:deg}
+\subsection{Cycle Damage}
+The daily SOC trajectory is decomposed by rainflow counting into cycles $j$ of depth $\delta_j$ and weight $n_j\in\{\tfrac12,1\}$; with the Miner rule and the cycle life~\eqref{eq:nf}, the damage of day $d$ and the damage index are given by~\eqref{eq:miner}:
+\begin{gather}
+\Delta x_d = \sum_{j} \frac{n_j}{N_f(\delta_j, C_d, T_d)},\qquad x = \frac{1-\mathrm{SOH}}{1-\mathrm{SOH}_{\mathrm{EOL}}}\in[0,1], \label{eq:miner}\\
+N_f = N_{\mathrm{ref}}\Big(\frac{\delta}{\delta_{\mathrm{ref}}}\Big)^{-k_D} \frac{e^{-k_C (C-C_{\mathrm{ref}})}}{e^{\frac{E_a}{k_B}\left(\frac{1}{T_{\mathrm{ref}}}-\frac{1}{T}\right)}}, \label{eq:nf}
+\end{gather}
+where $\mathrm{SOH}_{\mathrm{EOL}}=0.8$, $x_{d+1}=x_d+\Delta x_d$, $C_d$ is the mean C-rate of the day, $T_d$ the throughput-weighted mean cell temperature in kelvin, $E_a$ the activation energy and $k_B$ the Boltzmann constant. For lithium iron phosphate (LFP) cells, $3\,221$ cycles at 80\,\% depth and $34\,957$ at 20\,\% have been reported~\cite{omar2014lfp}, which gives $N_{\mathrm{ref}}=3\,221$ at $\delta_{\mathrm{ref}}=0.8$ and $k_D=\ln(34\,957/3\,221)/\ln 4\approx 1.72$.
+
+\subsection{Topp-Leone Weibull Retirement Law}
+The damage $D^\ast$ at which the asset is retired is a random variable on $[0,1]$: retirement occurs at $x=1$ at the latest, earlier if other failures intervene. A Weibull baseline truncated to $[0,1]$ is passed through the Topp-Leone generator, which gives~\eqref{eq:tlw}:
+\begin{equation}
+G(x) = \frac{1-e^{-(x/\lambda)^{\kappa}}}{1-e^{-\lambda^{-\kappa}}},\qquad F(x) = \big[G(x)\,\big(2-G(x)\big)\big]^{\zeta}.
+\label{eq:tlw}
+\end{equation}
+This Topp-Leone Weibull law~\cite{aryal2017tlw} has a bounded support and a closed-form survival function $\bar F=1-F$.
+
+\subsection{Remaining-Value Cost}
+The book value of the battery, depreciated linearly over the nominal damage budget, $C_{\mathrm{net}}(1-x)$, is spread over the expected remaining damage~\eqref{eq:mrl},
+\begin{equation}
+m(x) = \mathbb{E}[D^\ast-x \mid D^\ast>x] = \frac{\int_x^1 \bar F(u)\,du}{\bar F(x)},
+\label{eq:mrl}
+\end{equation}
+which gives the cost of the damage of day $d$
+\begin{equation}
+c_{\mathrm{deg},d} = C_{\mathrm{net}}\, w(x_d)\,\Delta x_d,\qquad w(x)=\frac{1-x}{m(x)}.
+\label{eq:cdeg}
+\end{equation}
+The weight $w$ extends the linear cycle-aging cost~\cite{xu2018factoring}: if retirement is deterministic at the threshold ($D^\ast\equiv 1$), then $m(x)=1-x$ and $w\equiv 1$; for a new battery, $w(0)=1/\mathbb{E}[D^\ast]\ge 1$ prices the expected shortfall of life; and near the threshold $\bar F(x)=\zeta\,g(1)^2(1-x)^2+o\big((1-x)^2\big)$ with $g=G'$, so $w(x)\to 3$ for any $(\lambda,\kappa,\zeta)$, whereas the hazard rate diverges. For the parameters of Section~\ref{sec:case}, $w$ rises from $1.20$ at $x=0$ to $2.48$ at $x=0.8$.

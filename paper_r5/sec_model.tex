@@ -1,0 +1,17 @@
+\section{System Model and Architecture}
+\label{sec:model}
+\subsection{Feeder, Power Flow and Battery}
+The study feeder is the IEEE 33-bus radial system~\cite{baran1989network} (12.66~kV, 3.715~MW and 2.300~Mvar of base load), with the substation regulated at $V_s=1.03$~pu. The BESS is connected at bus~18, the end of the main trunk, where the Th\'evenin impedance is $0.069+j0.057$~pu; powers and impedances are in per unit on 1~MVA and 12.66~kV. All loads follow one daily multiplier $\xi_t$, given in~\eqref{eq:load}, so bus~$i$ draws $\xi_t(P_i^0+jQ_i^0)$. At every step the bus voltages $V_{i,t}$ and branch currents $I_{\ell,t}$ follow from the exact AC power flow, solved by backward/forward sweep,
+\begin{equation}
+I_{\ell} = \sum_{i\in\mathcal{D}_\ell}\Big(\frac{P_i+jQ_i}{V_i}\Big)^{\!*},\qquad V_{\ell^{+}} = V_{\ell^{-}} - Z_\ell I_\ell,
+\label{eq:bfs}
+\end{equation}
+to a tolerance of $10^{-6}$~pu, where $\mathcal{D}_\ell$ is the set of buses downstream of branch~$\ell$ and $\ell^{-}$, $\ell^{+}$ its sending and receiving buses. The BESS injects $(P_{b,t}-p_{\mathrm{inv},t},\,Q_{b,t})$ at bus~18, where $P_{b,t}$ is the battery power (positive when discharging) and the converter losses $p_{\mathrm{inv}}=\beta_1 S_t+\beta_2 S_t^2/S_{\max}$, with $S_t=\sqrt{P_{b,t}^2+Q_{b,t}^2}$, are drawn from the grid. At bus~18 under base load, $\partial V/\partial P_b=0.077$ and $\partial V/\partial Q_b=0.062$~pu/pu: active power is the stronger lever, but it ages the battery. The capability limit and the energy balance over a step $\Delta t=1$~min $=1/60$~h are
+\begin{gather}
+P_{b,t}^2 + Q_{b,t}^2 \le S_{\max}^2, \label{eq:cap}\\
+\mathrm{SOC}_{t+1} = \mathrm{SOC}_t - \frac{\Delta t}{\mathrm{SOH}\,E_{\mathrm{nom}}}\Big(\frac{P_{b,t}^{+}}{\eta_d} - \eta_c P_{b,t}^{-}\Big), \label{eq:soc}
+\end{gather}
+where $P_b = P_b^+ - P_b^-$ with $P_b^{\pm}\ge 0$; the usable energy scales with the SOH. In a container with set point $T_{\mathrm{set}}$, the cell temperature is $T_{c,t}=T_{\mathrm{set}}+\gamma(T_{\mathrm{amb},t}-T_{\mathrm{set}})+k_T S_t/S_{\max}$ ($^{\circ}$C).
+
+\subsection{Three-Layer Architecture}
+Every minute, the ANFIS maps the measured SOC, voltage at the point of common coupling (PCC), frequency, ambient temperature and SOH to raw set-points $u^\ast_t=(P^\ast_t,Q^\ast_t)$ through a first-order output filter; a sanity filter projects them onto a safe set, giving the applied $u_t$, and escalates to a droop fallback or a trip if anomalies persist. Offline, PSO tunes the ANFIS parameters $\theta$ in closed loop, and a health core prices the damage (Section~\ref{sec:deg}). The utility recloser at the PCC keeps its own protection and also opens on a trip request; the inverter's inner loops are assumed ideal.

@@ -1,0 +1,25 @@
+\section{Sanity Filter and Fail-Safe}
+\label{sec:safety}
+\subsection{Projection onto the Safe Set}
+At every step, a non-finite output is replaced by zero, ramp limits $\rho_P S_{\max}$ and $\rho_Q S_{\max}$ are applied, and hard limits override them: the capability limit~\eqref{eq:cap} and the power limits $-\bar P_{\mathrm{ch}}\le P_{b,t}\le \bar P_{\mathrm{dis}}$ of~\eqref{eq:pdis}, with
+\begin{equation}
+\bar P_{\mathrm{dis}} = S_{\max}\,\mathrm{SOH}\,\chi_T\,\mathrm{sat}\Big(\frac{\mathrm{SOC}_t-\mathrm{SOC}_{\min}}{0.05}\Big), \label{eq:pdis}
+\end{equation}
+with $\bar P_{\mathrm{ch}}$ defined symmetrically with $\mathrm{SOC}_{\max}$, $\mathrm{sat}(\cdot)$ the saturation to $[0,1]$, and $\chi_T=\mathrm{sat}\big(1-(T_c-T_{\max})/10\big)$ a thermal derating. Active power has priority within the capability circle, and the applied set-point satisfies all limits whatever the policy outputs.
+
+\subsection{Rogue Detection and Escalation}
+A step is flagged when the advisory set-point exceeds the capability circle by more than $\varepsilon S_{\max}$, when the request would push the measured voltage further out of the band (absorbing more than $0.1S_{\max}$ below $V_{\min}$, or injecting it above $V_{\max}$), when, below a voltage $v_{\mathrm{dir}}$, it absorbs more than $0.1S_{\max}$ of active or reactive power while the fallback droop would inject it (directional check), or when the voltage sensor disagrees with a redundant measurement by more than $\Delta V_s$; under the fallback, the droop's own request is judged. After $N_1$ flags within $W$ steps, the tuned droop replaces the ANFIS; after $N_1$ more, the BESS opens its breaker and requests a trip.
+
+\subsection{Small-Signal Stability of the 1-min Loop}
+\label{sec:stab}
+The projection bounds the set-points but does not stabilize the loop. Because the controller reads the voltage measured at the previous step, the discrete-time loop closes with a one-step delay. Let $\mathbf{s}=(S_P,S_Q)$ hold the sensitivities $S_P=\partial V/\partial P_b$ and $S_Q=\partial V/\partial Q_b$ of Section~\ref{sec:model}, $\mathbf{k}$ the derivatives of the raw outputs (times $S_{\max}$) with respect to the measured voltage, and $\Gamma=-\mathbf{s}^{\top}\mathbf{k}$ the local loop gain. In a quasi-static local regime around an operating point, the low-pass filtered outputs obey the linear recursion
+\begin{equation}
+\Delta\bar{\mathbf{y}}_{t+1} = \big[(1-\alpha)\mathbf{I} + \alpha\,\mathbf{k}\,\mathbf{s}^{\top}\big]\Delta\bar{\mathbf{y}}_t,
+\label{eq:lin}
+\end{equation}
+whose matrix~\eqref{eq:lin} has the eigenvalues $1-\alpha$ and $1-\alpha(1+\Gamma)$, so the loop is locally stable if and only if
+\begin{equation}
+-1 < \Gamma < \frac{2}{\alpha}-1.
+\label{eq:stab}
+\end{equation}
+Without the filter ($\alpha=1$) the gain must stay below $1$; with $\alpha=0.34$ it may reach $4.88$. Local Volt-VAR control faces the same limit on its gain~\cite{zhou2021reverse}.

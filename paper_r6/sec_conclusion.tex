@@ -1,0 +1,7 @@
+\section{Conclusions}
+On the IEEE 33-bus feeder, a 13-parameter droop with an SOC-restoring term, tuned by the same closed-loop search as a 324-parameter ANFIS, matched it, reached $98.3\,\%$ of the oracle's cost reduction and generalized better under strongly heterogeneous loads; around a linearized operating point, the optimal step policy has this droop-plus-offset structure. Both beat a voltage-only droop, mainly by managing the SOC. The output filter is needed for stability; the TLW price lengthened the service life through its level; the SOH input did not pay off; the directional check raised the detected sign inversions to $93.4\,\%$ without false alarms. For one storage unit on a radial feeder, a tuned droop with an SOC term suffices; a learned policy may pay off only with inputs, such as forecasts or prices, or coordination that a droop cannot express.
+
+The study is limited to one feeder with synthetic loads, a quasi-static model without protection coordination, illustrative TLW parameters and no DRL baseline; the oracle is not a certified bound. Future work will bound the gain of any causal controller by information-relaxation duality, fit the TLW law to fleet data and test on measured loads and in hardware-in-the-loop. The code, trained policies, search bounds and results are archived at \url{https://doi.org/10.5281/zenodo.24764730}.
+
+\section*{Acknowledgment}
+The author used Claude (Anthropic) to write and test the code and to draft and edit the text, figures and tables; the author conceptualized, directed, corrected and checked the work.

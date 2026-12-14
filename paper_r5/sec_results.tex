@@ -1,0 +1,45 @@
+\section{Results and Discussion}
+\label{sec:results}
+\input{tab_main}
+All results are on the 48 unseen test scenarios, for the policies selected on the validation days.
+
+\subsection{Learned Policy Against Tuned Droops}
+Without the BESS, bus~18 stays below $0.95$~pu for $347$~min per hot day (Table~\ref{tab:main}); tuning the standard droop lowers $J$ from $52.1$ to $36.5$ (median of five seeds). The LSE-started ANFIS-PSO reached $J=33.8$, $98.2\,\%$ of the cost reduction of the MPC oracle ($J=31.9$), and all its ten seeds scored below all five droop seeds (exact Mann--Whitney $U$ test, $p<0.001$); about $2.1$ of its median advantage of $2.7$ come from restoring the SOC by the end of the day, and without that term the difference was not significant ($p=0.13$).
+
+The SOC-restoring droop, tuned in the same way, did not differ from the ANFIS ($J=33.6$, $p=0.51$). The $90\,\%$ confidence interval of the mean difference (ANFIS minus droop, Welch) runs from $-0.05$ to $+0.50$: an ANFIS advantage above $0.05$ is excluded, but equivalence within the pre-specified $\pm1\,\%$ of $J$ is not shown ($p=0.24$), whereas the linear-cost policy of Section~\ref{sec:resdeg} is equivalent ($-0.32$ to $+0.29$, $p=0.04$). The receding-horizon MPC reached $99.7\,\%$ with forecasts and a cone program every 15~min. Any causal policy, learned or not, competes for the gap of $1.7$ ($5\,\%$ of $J$) between the SOC-restoring droop and the oracle, which limits what a DRL baseline could add; none was trained.
+
+The parity has a reason. Under the linearized flow $V=V^0+S_PP_b+S_QQ_b$, the SOC dynamics~\eqref{eq:soc} and local quadratic approximations of~\eqref{eq:fit} with curvatures $\omega$, $\psi_P$ and $\psi_Q$, the step problem with the future summarized by the marginal value $\Lambda_t=-\partial\,\mathbb{E}[J_{t+1}]/\partial\,\mathrm{SOC}$ of the stored energy is $\min\,\omega(V_r-V)^2+\tfrac12\psi_PP_b^2+\tfrac12\psi_QQ_b^2+\Lambda_tP_b\Delta t/E_u$, with the usable energy $E_u=\eta_d\,\mathrm{SOH}\,E_{\mathrm{nom}}$; its stationarity conditions give
+\begin{equation}
+P_b = k_P(V_r-V) - \frac{\Lambda_t\Delta t}{E_u\psi_P},\qquad Q_b = k_Q(V_r-V),
+\label{eq:shadow}
+\end{equation}
+with $k_P=2\omega S_P/\psi_P$ and $k_Q=2\omega S_Q/\psi_Q$: a droop plus an offset set by the value of the stored energy, which depends on the SOC and the hour. The SOC-restoring term is a parametric form of that offset, akin to the Lagrangian policy of storage dispatch~\cite{xu2019lagrangian}; the temperature and SOH inputs enter~\eqref{eq:shadow} only through $\psi_P$ and $E_u$, and the frequency not at all. This is an interpretation around a linearized point, not a proof.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{fig2_day_r4.pdf}
+\caption{Hottest test day at SOH $0.92$: voltage at bus~18, active (solid) and reactive (dotted) power on the 1-MVA base and SOC, with the tuned droop, the MPC oracle and the median-seed ANFIS (dashed: limits).}
+\label{fig:day}
+\end{figure}
+
+On the day of Fig.~\ref{fig:day}, the ANFIS, like the oracle, uses the whole SOC window by the end of the cooling peak and returns to $0.46$ by midnight; the tuned droop ends at $0.29$.
+
+\subsection{Output Filter in the Training Loop and Stability}
+Trained without the filter (row $\dagger$ in Table~\ref{tab:main}), the ANFIS reversed its reactive power almost every minute between 16 and 21~h (mean change $0.021$~pu/min; droop: $0.0018$). Retrained from the same initial swarms with the filter in the loop, it reached $J=33.8$ against $33.5$ (higher in nine of ten seeds, Wilcoxon signed-rank test $p=0.04$), with no significant change of damage ($p=0.19$) or life ($p=0.59$). Its unfiltered oscillation halved ($0.011$~pu/min), but at the visited test states the gain $\Gamma$ of the raw output exceeded $1$, the limit without filter, in $14$--$55\,\%$ of the steps; nine policies stayed below the limit $4.88$ of~\eqref{eq:stab}, one exceeded it in $0.5\,\%$ of its steps without measurable oscillation. On the exact AC feeder, a linear droop loop became unstable at $\Gamma=1.000$, $3.000$, $4.883$ and $9.000$ for $\alpha=1$, $0.5$, $0.34$ and $0.2$, within $0.001$ for load multipliers from $0.4$ to $1.4$. As the voltage priority of~\eqref{eq:fit} pushes the gain up ($k_P,k_Q\propto\omega$), the filter is part of the controller.
+
+\subsection{Degradation Price, Health Input and Service Life}
+\label{sec:resdeg}
+For ten seeds, the same initial swarm was trained with the TLW cost, the linear cost ($w\equiv1$) and the linear cost scaled by the mean TLW weight ($w=1.84$), and compared pairwise (Wilcoxon tests, Holm correction over four planned comparisons). Against the unscaled linear cost, the TLW cost lowered the daily damage by $7.7\,\%$ ($1.75$ against $1.89\times10^{-4}$, lower in nine pairs, $p=0.02$, $0.08$ after correction); the hot-day violation, the test cost and the ratio of the damage at SOH $0.84$ to that of a new battery ($1.14$ against $1.33$) did not differ ($p\ge0.10$). Against the scaled linear cost, no planned comparison differed ($p\ge0.08$ before correction).
+
+Over the service life, simulated with SOH feedback on random days from a separate pool of 60 (24 hot), the TLW policies lasted a median of $19.0$ years against $16.9$ with the unscaled linear cost (longer in all ten pairs, $p=0.002$) and $18.5$ with the scaled one ($p=0.33$), which also outlived the unscaled one ($p=0.03$); the tuned, SOC-restoring and standard droops lasted $14.8$, $18.7$ and $16.4$ years. The weight enters~\eqref{eq:shadow} only through $\psi_P$, so a mis-set level moves damage and life at first order but, by the envelope theorem, $J$ only at second order: the price level, which the TLW law sets from the retirement statistics, explains the gain. As $w(0)$ ranges from $1.09$ to $2.17$ over TLW shapes, the law should be fitted to fleet data.
+
+Five seeds trained without the SOH input reached a lower test cost ($33.1$ against $33.8$) and a longer life ($20.5$ against $19.0$ years; exact Mann--Whitney tests, Holm-corrected $p\le0.008$), with no significant change of damage ($p\ge0.11$): as~\eqref{eq:shadow} suggests, the SOH input adds 60 parameters to learn for an effect the cost already prices. Removing the frequency input changed nothing ($p\ge0.09$).
+
+\subsection{Heterogeneous Loads}
+Without retraining, the policies were tested on the 48 scenarios with branch-level load variations: in each of six zones (trunk sections and laterals), the loads are multiplied by $1$ plus an AR(1) deviation (coefficient $0.98$, standard deviation $5\,\%$) and about two daily spikes of $15$--$20\,\%$ lasting $15$--$60$~min. $J$ rose by about $10$ for every controller; the ANFIS ($43.9$) still beat all tuned droops ($46.8$, $p<0.001$) and did not differ from the SOC-restoring droop ($43.6$, $p=0.25$). With twice the deviation and $30$--$40\,\%$ spikes, the SOC-restoring droop beat the ANFIS ($74.5$ against $76.2$, $p=0.01$), which generalizes less well. The escalation raised at most seven flags in 480 fault-free runs, none leading to a fallback, and caught $93.6$ and $94.2\,\%$ of the sign inversions.
+
+\subsection{Fault Injection}
+Set on the training days, $\varepsilon=1.01$ (twice the largest excess over the capability circle), $W=15$~min, $N_1=10$ and $\Delta V_s=0.03$~pu; $v_{\mathrm{dir}}=0.965$~pu is the largest value from $0.95$ to $0.98$~pu with no flag on training or validation days. No step was flagged in the 480 fault-free test runs. Faults of 30~min were injected at noon of the day of Fig.~\ref{fig:day} in the median-seed policy and, over all ten policies and test scenarios, with onsets at 3, 9, 12, 15, 18 and 21~h (stuck, erratic, non-finite or sign-inverted output, or voltage sensor stuck at $1.08$~pu).
+
+Without the safety layer, an erratic output pulled the voltage at bus~18 down to $0.828$~pu in the fault window, against $0.942$~pu with the full layer, and even without a fault the policy left the SOC window for $205$~min: it relies on the projection it was trained with, which alone cannot stop a sign inversion or a stuck sensor. The escalation caught every stuck, non-finite and sensor fault within 9~min (sensor faults ending in a trip). Without the directional check, it caught $92.5\,\%$ of the erratic outputs and $84.2\,\%$ of the sign inversions, and $152$ of the $456$ missed inversions kept bus~18 below $0.95$~pu for up to 13 extra minutes; with it, $94.3$ and $93.4\,\%$, with $4$ harmful misses and none among erratic outputs. With the tuned droop as fallback, output faults cost $31$--$35$~min below $0.95$~pu at bus~18 that day, against $226$--$247$~min with the standard droop.
+

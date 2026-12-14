@@ -1,0 +1,12 @@
+\section{Closed-Loop Policy Search}
+\label{sec:train}
+$\theta$ is refined by direct policy search: each candidate is simulated, through its output filter, the sanity filter of Section~\ref{sec:safety} and the AC power flow~\eqref{eq:bfs}, over a set $\mathcal{S}$ of one-day scenarios of $N=1\,440$ steps and scored by
+\begin{multline}
+J(\theta) = \frac{1}{|\mathcal{S}|}\sum_{s\in\mathcal{S}}\Bigg[ w_V \sum_{t=1}^{N}\Delta t\sum_{i}\nu_i\Big(\frac{v_{i,t}}{0.01}\Big)^{2}\\
++ w_d\,\frac{c_{\mathrm{deg},s}+c_{\mathrm{loss},s}}{c_{\mathrm{ref}}} + w_f \sum_{t=1}^{N}\Delta t\frac{\|u^\ast_t-u_t\|^2}{S_{\max}^2}\\
++ w_E\,(\mathrm{SOC}_N-\mathrm{SOC}_0)^2\Bigg],
+\label{eq:fit}
+\end{multline}
+with the violation $v_{i,t}=\max(0,V_{\min}-V_{i,t})+\max(0,V_{i,t}-V_{\max})$ of the band $[0.95,1.05]$~pu at every load bus, weighted by its share of the base load $\nu_i=P_i^0/\sum_k P_k^0$. The loss cost $c_{\mathrm{loss}}=\pi\sum_t\Delta t\,(L_t-L_t^0+p_{\mathrm{inv},t})$ prices, at $\pi=120$~USD/MWh, the change of the feeder losses $L_t=\sum_\ell R_\ell|I_{\ell,t}|^2$ from those without BESS ($L_t^0$) plus the converter losses. The other terms penalize the degradation cost~\eqref{eq:cdeg}, normalized by $c_{\mathrm{ref}}=50$~USD, the distance between advisory and applied set-points, and the end-of-day SOC deviation. Voltage quality was given priority with $w_V=20$, $w_d=w_f=1$ and $w_E=100$.
+
+PSO (inertia $0.72$, coefficients $1.49$, velocity limit $20\,\%$ of the range) searches $\theta$ with $6\,000$ evaluations (40\,000 in Section~\ref{sec:budget}), 30 particles and ten seeds; positions are clipped to the bounds. Every ten iterations, outside the budget, the elite is scored on the validation set, and the best-scoring elite is kept.

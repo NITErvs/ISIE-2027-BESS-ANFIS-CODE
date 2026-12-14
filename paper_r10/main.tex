@@ -1,0 +1,47 @@
+\documentclass[conference]{IEEEtran}
+\usepackage{cite}
+\usepackage{amsmath}
+\usepackage{txfonts}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{pifont}
+\usepackage{array}
+\usepackage{booktabs}
+
+\usepackage{url}
+
+\newcommand{\yes}{\ding{51}}
+\newcommand{\no}{\ding{55}}
+\newcommand{\prt}{$\sim$}
+\newcommand{\na}{--}
+\newcommand{\todo}[1]{\textcolor{red}{[#1]}}
+
+\raggedbottom
+\begin{document}
+\bstctlcite{IEEEexample:BSTcontrol}
+
+\title{When Does a Neuro-Fuzzy Policy Pay Off? Droop and ANFIS Voltage Support by Batteries on Weak Radial Feeders, with Lifetime-Based Degradation Pricing and a Layered Fail-Safe}
+
+\author{\IEEEauthorblockN{Diego Quintanilla}
+\IEEEauthorblockA{Faculty of Electrical Engineering\\
+Technological University of Panama\\
+Panama City, Panama\\
+diego.quintanilla@utp.ac.pa}}
+
+\maketitle
+
+\input{sec_abstract}
+\input{sec_intro}
+\input{sec_model}
+\input{sec_anfis}
+\input{sec_degradation}
+\input{sec_training}
+\input{sec_safety}
+\input{sec_case}
+\input{sec_results}
+\input{sec_conclusion}
+
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+\end{document}
