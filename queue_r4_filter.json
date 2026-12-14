@@ -1,0 +1,422 @@
+[
+ {
+  "type": "train",
+  "tag": "warmf",
+  "alg": "PSO",
+  "seed": 1,
+  "budget": 6000,
+  "init": "warm",
+  "alpha_out": 0.34
+ },
+ {
+  "type": "train",
+  "tag": "warmf",
+  "alg": "PSO",
+  "seed": 2,
+  "budget": 6000,
+  "init": "warm",
+  "alpha_out": 0.34
+ },
+ {
+  "type": "train",
+  "tag": "lincf",
+  "alg": "rule",
+  "seed": 1,
+  "budget": 6000,
+  "cost_mode": "linear_c",
+  "alpha_out": 0.34
+ },
+ {
+  "type": "train",
+  "tag": "lincf",
+  "alg": "rule",
+  "seed": 2,
+  "budget": 6000,
+  "cost_mode": "linear_c",
+  "alpha_out": 0.34
+ },
+ {
+  "type": "train",
+  "tag": "linf",
+  "alg": "rule",
+  "seed": 1,
+  "budget": 6000,
+  "cost_mode": "linear",
+  "alpha_out": 0.34
+ },
+ {
+  "type": "train",
+  "tag": "linf",
+  "alg": "rule",
+  "seed": 2,
+  "budget": 6000,
+  "cost_mode": "linear",
+  "alpha_out": 0.34
+ },
+ {
+  "type": "train",
+  "tag": "nosohf",
+  "alg": "rule",
+  "seed": 1,
+  "budget": 6000,
+  "mask": [
+   1,
+   1,
+   1,
+   1,
+   0
+  ],
+  "alpha_out": 0.34
+ },
+ {
+  "type": "train",
+  "tag": "nosohf",
+  "alg": "rule",
+  "seed": 2,
+  "budget": 6000,
+  "mask": [
+   1,
+   1,
+   1,
+   1,
+   0
+  ],
+  "alpha_out": 0.34
+ },
+ {
+  "type": "train",
+  "tag": "noff",
+  "alg": "rule",
+  "seed": 1,
+  "budget": 6000,
+  "mask": [
+   1,
+   1,
+   0,
+   1,
+   1
+  ],
+  "alpha_out": 0.34
+ },
+ {
+  "type": "train",
+  "tag": "noff",
+  "alg": "rule",
+  "seed": 2,
+  "budget": 6000,
+  "mask": [
+   1,
+   1,
+   0,
+   1,
+   1
+  ],
+  "alpha_out": 0.34
+ },
+ {
+  "type": "train",
+  "tag": "warmf",
+  "alg": "PSO",
+  "seed": 3,
+  "budget": 6000,
+  "init": "warm",
+  "alpha_out": 0.34
+ },
+ {
+  "type": "train",
+  "tag": "warmf",
+  "alg": "PSO",
+  "seed": 4,
+  "budget": 6000,
+  "init": "warm",
+  "alpha_out": 0.34
+ },
+ {
+  "type": "train",
+  "tag": "lincf",
+  "alg": "rule",
+  "seed": 3,
+  "budget": 6000,
+  "cost_mode": "linear_c",
+  "alpha_out": 0.34
+ },
+ {
+  "type": "train",
+  "tag": "lincf",
+  "alg": "rule",
+  "seed": 4,
+  "budget": 6000,
+  "cost_mode": "linear_c",
+  "alpha_out": 0.34
+ },
+ {
+  "type": "train",
+  "tag": "linf",
+  "alg": "rule",
+  "seed": 3,
+  "budget": 6000,
+  "cost_mode": "linear",
+  "alpha_out": 0.34
+ },
+ {
+  "type": "train",
+  "tag": "linf",
+  "alg": "rule",
+  "seed": 4,
+  "budget": 6000,
+  "cost_mode": "linear",
+  "alpha_out": 0.34
+ },
+ {
+  "type": "train",
+  "tag": "nosohf",
+  "alg": "rule",
+  "seed": 3,
+  "budget": 6000,
+  "mask": [
+   1,
+   1,
+   1,
+   1,
+   0
+  ],
+  "alpha_out": 0.34
+ },
+ {
+  "type": "train",
+  "tag": "nosohf",
+  "alg": "rule",
+  "seed": 4,
+  "budget": 6000,
+  "mask": [
+   1,
+   1,
+   1,
+   1,
+   0
+  ],
+  "alpha_out": 0.34
+ },
+ {
+  "type": "train",
+  "tag": "noff",
+  "alg": "rule",
+  "seed": 3,
+  "budget": 6000,
+  "mask": [
+   1,
+   1,
+   0,
+   1,
+   1
+  ],
+  "alpha_out": 0.34
+ },
+ {
+  "type": "train",
+  "tag": "noff",
+  "alg": "rule",
+  "seed": 4,
+  "budget": 6000,
+  "mask": [
+   1,
+   1,
+   0,
+   1,
+   1
+  ],
+  "alpha_out": 0.34
+ },
+ {
+  "type": "train",
+  "tag": "warmf",
+  "alg": "PSO",
+  "seed": 5,
+  "budget": 6000,
+  "init": "warm",
+  "alpha_out": 0.34
+ },
+ {
+  "type": "train",
+  "tag": "warmf",
+  "alg": "PSO",
+  "seed": 6,
+  "budget": 6000,
+  "init": "warm",
+  "alpha_out": 0.34
+ },
+ {
+  "type": "train",
+  "tag": "lincf",
+  "alg": "rule",
+  "seed": 5,
+  "budget": 6000,
+  "cost_mode": "linear_c",
+  "alpha_out": 0.34
+ },
+ {
+  "type": "train",
+  "tag": "lincf",
+  "alg": "rule",
+  "seed": 6,
+  "budget": 6000,
+  "cost_mode": "linear_c",
+  "alpha_out": 0.34
+ },
+ {
+  "type": "train",
+  "tag": "linf",
+  "alg": "rule",
+  "seed": 5,
+  "budget": 6000,
+  "cost_mode": "linear",
+  "alpha_out": 0.34
+ },
+ {
+  "type": "train",
+  "tag": "linf",
+  "alg": "rule",
+  "seed": 6,
+  "budget": 6000,
+  "cost_mode": "linear",
+  "alpha_out": 0.34
+ },
+ {
+  "type": "train",
+  "tag": "nosohf",
+  "alg": "rule",
+  "seed": 5,
+  "budget": 6000,
+  "mask": [
+   1,
+   1,
+   1,
+   1,
+   0
+  ],
+  "alpha_out": 0.34
+ },
+ {
+  "type": "train",
+  "tag": "noff",
+  "alg": "rule",
+  "seed": 5,
+  "budget": 6000,
+  "mask": [
+   1,
+   1,
+   0,
+   1,
+   1
+  ],
+  "alpha_out": 0.34
+ },
+ {
+  "type": "train",
+  "tag": "warmf",
+  "alg": "PSO",
+  "seed": 7,
+  "budget": 6000,
+  "init": "warm",
+  "alpha_out": 0.34
+ },
+ {
+  "type": "train",
+  "tag": "warmf",
+  "alg": "PSO",
+  "seed": 8,
+  "budget": 6000,
+  "init": "warm",
+  "alpha_out": 0.34
+ },
+ {
+  "type": "train",
+  "tag": "lincf",
+  "alg": "rule",
+  "seed": 7,
+  "budget": 6000,
+  "cost_mode": "linear_c",
+  "alpha_out": 0.34
+ },
+ {
+  "type": "train",
+  "tag": "lincf",
+  "alg": "rule",
+  "seed": 8,
+  "budget": 6000,
+  "cost_mode": "linear_c",
+  "alpha_out": 0.34
+ },
+ {
+  "type": "train",
+  "tag": "linf",
+  "alg": "rule",
+  "seed": 7,
+  "budget": 6000,
+  "cost_mode": "linear",
+  "alpha_out": 0.34
+ },
+ {
+  "type": "train",
+  "tag": "linf",
+  "alg": "rule",
+  "seed": 8,
+  "budget": 6000,
+  "cost_mode": "linear",
+  "alpha_out": 0.34
+ },
+ {
+  "type": "train",
+  "tag": "warmf",
+  "alg": "PSO",
+  "seed": 9,
+  "budget": 6000,
+  "init": "warm",
+  "alpha_out": 0.34
+ },
+ {
+  "type": "train",
+  "tag": "warmf",
+  "alg": "PSO",
+  "seed": 10,
+  "budget": 6000,
+  "init": "warm",
+  "alpha_out": 0.34
+ },
+ {
+  "type": "train",
+  "tag": "lincf",
+  "alg": "rule",
+  "seed": 9,
+  "budget": 6000,
+  "cost_mode": "linear_c",
+  "alpha_out": 0.34
+ },
+ {
+  "type": "train",
+  "tag": "lincf",
+  "alg": "rule",
+  "seed": 10,
+  "budget": 6000,
+  "cost_mode": "linear_c",
+  "alpha_out": 0.34
+ },
+ {
+  "type": "train",
+  "tag": "linf",
+  "alg": "rule",
+  "seed": 9,
+  "budget": 6000,
+  "cost_mode": "linear",
+  "alpha_out": 0.34
+ },
+ {
+  "type": "train",
+  "tag": "linf",
+  "alg": "rule",
+  "seed": 10,
+  "budget": 6000,
+  "cost_mode": "linear",
+  "alpha_out": 0.34
+ }
+]

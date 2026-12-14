@@ -27,6 +27,9 @@ P = dict(
     SOH_EOL=0.80,
     C_net=500_000.0,
     tlw_lambda=1.0, tlw_k=5.0, tlw_alpha=3.0,
+    # R3 (D36): constant weight of the scale-matched linear control = mean of the TLW weight w(x)
+    # over the 80 training days (1.842; population mean over SOH ~ U[0.80, 1.00]: 1.790)
+    w_const=1.84,
     # power flow
     pf_tol=1e-6, pf_itmax=50,
     # load multiplier = load_scale * base profile; calibrated by calib_load.py (D20):
@@ -157,8 +160,13 @@ def cost_weight(SOH, mode="tlw_mrl"):
     x = damage_index(SOH)
     if mode == "linear":
         return np.ones_like(np.asarray(x, float))
+    if mode == "linear_c":                 # D36: linear cost with a constant weight
+        return np.full_like(np.asarray(x, float), P["w_const"])
     if mode == "tlw_mrl":
         return mrl_weight(x)
+    if mode.startswith("tlw:"):            # R6: TLW law of another shape, "tlw:lambda,kappa,zeta"
+        lam, k, a = (float(v) for v in mode[4:].split(","))
+        return mrl_weight(x, lam, k, a)
     raise ValueError(mode)
 
 

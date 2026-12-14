@@ -1,0 +1,62 @@
+[
+ {
+  "type": "droop",
+  "seed": 6,
+  "budget": 6000,
+  "hold": false
+ },
+ {
+  "type": "droop",
+  "seed": 7,
+  "budget": 6000,
+  "hold": false
+ },
+ {
+  "type": "droop",
+  "seed": 8,
+  "budget": 6000,
+  "hold": false
+ },
+ {
+  "type": "droop",
+  "seed": 9,
+  "budget": 6000,
+  "hold": false
+ },
+ {
+  "type": "droop",
+  "seed": 10,
+  "budget": 6000,
+  "hold": false
+ },
+ {
+  "type": "droop",
+  "variant": "soc",
+  "seed": 6,
+  "budget": 6000
+ },
+ {
+  "type": "droop",
+  "variant": "soc",
+  "seed": 7,
+  "budget": 6000
+ },
+ {
+  "type": "droop",
+  "variant": "soc",
+  "seed": 8,
+  "budget": 6000
+ },
+ {
+  "type": "droop",
+  "variant": "soc",
+  "seed": 9,
+  "budget": 6000
+ },
+ {
+  "type": "droop",
+  "variant": "soc",
+  "seed": 10,
+  "budget": 6000
+ }
+]

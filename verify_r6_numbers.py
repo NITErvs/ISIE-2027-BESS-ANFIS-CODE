@@ -1,0 +1,150 @@
+"""Checks every number that the R6 paper quotes in its text against the result files (paper_numbers_r6.json and the
+summaries it is built from). Each check: (claim, value from the files, string that must appear in the LaTeX source).
+Usage: python verify_r6_numbers.py PAPER_DIR (only the .tex files that main.tex inputs should be there). Exit code 1 if any check fails."""
+import json, os, re, sys
+import numpy as np
+
+HERE = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(HERE, "results")
+D = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "paper_r6")
+TXT = "".join(open(os.path.join(D, f)).read() for f in sorted(os.listdir(D)) if f.endswith(".tex"))
+N = json.load(open(os.path.join(OUT, "paper_numbers_r6.json")))
+S3 = json.load(open(os.path.join(OUT, "summary_r3.json"))); S3b = json.load(open(os.path.join(OUT, "summary_r3b.json")))
+B = S3["baselines"]
+P = N["paired"]; tl, tc, cl = P["R4 TLW | R4 Linear"], P["R4 TLW | R4 Linear x1.84"], P["R4 Linear x1.84 | R4 Linear"]
+G0, G1 = N["grid"]["without directional check"], N["grid"]["with directional check"]
+S4b = json.load(open(os.path.join(OUT, "summary_r4b.json")))
+F = S4b["faults"]; FS = S4b["faults_std_fallback"]
+f1 = lambda x: f"{x:.1f}"; f2 = lambda x: f"{x:.2f}"; f0 = lambda x: f"{x:.0f}"
+pf = lambda p: f"{p:.2f}"
+
+
+def le(p, s):     # "p>=s" claims: s must not exceed the smallest p
+    return p >= float(s) - 1e-12
+
+
+C = []
+add = lambda claim, ok, s: C.append((claim, bool(ok), s))
+# --- abstract / conclusion
+add("oracle share SOC droop 98.3", f1(100 * (B["No BESS"]["J"] - B["Droop (SOC-restoring, median)"]["J"]) / (B["No BESS"]["J"] - B["MPC oracle"]["J"])) == "98.3", "98.3")
+add("life 16.9 -> 19.0", f1(N["life"]["R4 Linear"]) == "16.9" and f1(N["life"]["R4 TLW"]) == "19.0", "16.9")
+add("sign inversions 93.4 with check", f1(G1["sign inversion"]["rate"]) == "93.4", "93.4")
+# --- results A
+add("no BESS 347 min", f0(B["No BESS"]["pcc_below_hot"]) == "347", "$347$")
+add("droop standard 52.1, tuned 36.4 (ten seeds)", f1(B["Droop (standard)"]["J"]) == "52.1" and f1(N["vs_tuned"]["median_droop"]) == "36.4" and N["n_seeds"]["tuned"] == 10, "to $36.4$ (median of ten seeds)")
+add("ANFIS J 33.8, share 98.2", f1(N["anfis_J"]) == "33.8" and f1(N["anfis_share"]) == "98.2", "$98.2\\,\\%$")
+add("oracle 31.9", f1(B["MPC oracle"]["J"]) == "31.9", "$J=31.9$")
+add("all ten below all droop seeds p<0.001", N["vs_tuned"]["n_below_all"] == 10 and N["vs_tuned"]["p"] < 0.001, "$p<0.001$")
+a = N["advantage_vs_tuned_median"]
+add("advantage 2.6, of which 2.2 SOC", f1(a["J"]) == "2.6" and f1(a["E"]) == "2.2", "about $2.2$ of its median advantage of $2.6$")
+add("noE 33.6 vs 34.1 p=0.02", f1(N["noE_vs_tuned"]["anfis"]) == "33.6" and f1(N["noE_vs_tuned"]["droop"]) == "34.1" and pf(N["noE_vs_tuned"]["p"]) == "0.02", "(without that term, $33.6$ against $34.1$, $p=0.02$)")
+v = N["vs_soc"]
+add("SOC droop J 33.7 p=0.80, ANFIS all ten below all ten droop seeds", f1(v["median_droop"]) == "33.7" and pf(v["p"]) == "0.80" and N["vs_tuned"]["n_below_all"] == 10 and N["vs_tuned"]["p"] < 0.001, "($J=33.7$, $p=0.80$)")
+add("CI -0.16 to +0.37, p=0.08", f2(v["tost"]["ci90"][0]) == "-0.16" and f2(v["tost"]["ci90"][1]) == "0.37" and pf(v["tost"]["p"]) == "0.08" and not v["tost"]["equivalent"], "$-0.16$ to $+0.37$, excludes an ANFIS advantage above $0.16$")
+add("margin 1 % of J pre-specified", abs(v["tost"]["delta"] / v["median_droop"] - 0.01) < 1e-9, "$\\pm1\\,\\%$ of $J$")
+w = N["linc_vs_soc"]
+add("receding 99.7 (Table II)", f1(100 * (B["No BESS"]["J"] - B["MPC receding"]["J"]) / (B["No BESS"]["J"] - B["MPC oracle"]["J"])) == "99.7", "MPC, receding & 32.2 & 99.7")
+gap = B["Droop (SOC-restoring, median)"]["J"] - B["MPC oracle"]["J"]
+add("gap 1.8 (5 % of J)", f1(gap) == "1.8" and f0(100 * gap / B["Droop (SOC-restoring, median)"]["J"]) == "5", "gap of $1.8$ ($5\\,\\%$ of $J$)")
+add("damage lower than MPCs and tuned droop in median", N["damage_vs_mpc"]["oracle"] > v["damage"]["anfis"] and N["damage_vs_mpc"]["receding"] > v["damage"]["anfis"] and N["damage_vs_tuned"]["droop"] > v["damage"]["anfis"], "1.75 & $-21.0$")
+# --- Fig. 2 day (recomputed by make_fig2_r4.py; values recorded at build time)
+FD = json.load(open(os.path.join(OUT, "fig_day_r6.json")))
+fdk = ("SOC-restoring droop", "ANFIS, LSE + PSO", "MPC oracle")
+add("day figure: SOC ends 0.46/0.46/0.48, minima at the window edge", [f2(FD[k]["soc_end"]) for k in fdk] == ["0.46", "0.46", "0.48"] and all(FD[k]["soc_min"] < 0.105 for k in fdk), "recharge to $0.46$, $0.46$ and $0.48$ by midnight")
+S3x = json.load(open(os.path.join(OUT, "summary_r3.json")))
+from scipy import stats as _st
+_js = [d["J"] for d in S3x["droop_soc_seeds"] if d["seed"] <= 5]; _jt = [d["J"] for d in S3x["droop_tuned_seeds"] if d["seed"] <= 5]
+add("SOC droop below all tuned-droop seeds p<0.001 (ten each)", N["soc_vs_tuned"]["n_below_all"] == 10 and N["soc_vs_tuned"]["n_soc"] == 10 and N["soc_vs_tuned"]["p"] < 0.001, "scored below all tuned-droop seeds ($p<0.001$)")
+# --- results B
+r = N["r3_to_r4"]; ch = N["chatter"]
+add("R3 unfiltered 0.021, droop 0.0018", f"{ch['r3_unfiltered']:.3f}" == "0.021" and f"{ch['droop']:.4f}" == "0.0018", "$0.021$~pu/min")
+add("R4 33.8 vs 33.5, nine higher, p=0.04", f1(r["J_r4"]) == "33.8" and f1(r["J_r3"]) == "33.5" and r["n_r4_higher"] == 9 and pf(r["p"]) == "0.04", "higher in nine of ten seeds")
+st = N["stability"]
+add("G>1 in 14-55 %", f0(st["frac_gt1_range"][0]) == "14" and f0(st["frac_gt1_range"][1]) == "55", "$14$--$55\\,\\%$")
+add("nine below 4.88", st["n_over_limit"] == 1, "nine policies stayed below the limit $4.88$")
+on = st["onset_all"]
+add("onsets 1.000 3.000 4.883 9.000 (mult 1.0) and within 0.001 at all loads", f"{st['onset']['1.0']:.3f}" == "1.000" and f"{st['onset']['0.5']:.3f}" == "3.000" and f"{st['onset']['0.34']:.3f}" == "4.883" and f"{st['onset']['0.2']:.3f}" == "9.000" and all(abs(o[a] - (2 / float(a) - 1)) <= 0.001 for o in on for a in o), "within $0.001$")
+add("limit 4.88 = 2/0.34-1", f2(2 / 0.34 - 1) == "4.88", "$4.88$")
+add("S_P 0.077, S_Q 0.062", f"{st['Sp']:.3f}" == "0.077" and f"{st['Sq']:.3f}" == "0.062", "$\\partial V/\\partial Q_b=0.062$")
+# R3 dagger row of Table II (LSE + PSO without the filter in the loop)
+m3 = S3["main"]
+add("dagger row 33.5", f1(m3["PSO-warm"]["median"]["J"]) == "33.5", "ANFIS, LSE + PSO$^{\\dagger}$ & 33.5")
+# --- results C
+add("damage -7.7 %, 1.75 vs 1.89, nine pairs, p=0.02, Holm 0.08", f1(N["damage_reduction_vs_linear_pct"]) == "7.7" and f2(tl["damage_per_day"]["b"] * 1e4) == "1.89" and tl["damage_per_day"]["n_a_lower"] == 9 and pf(tl["damage_per_day"]["p"]) == "0.02" and pf(tl["damage_per_day"]["p_holm"]) == "0.08", "$7.7\\,\\%$")
+add("test cost TLW vs linear p>=0.10", tl["J"]["p"] >= 0.10, "and the test cost did not differ ($p\\ge0.10$)")
+add("vs scaled: no planned comparison, p>=0.08", min(tc[k]["p"] for k in ("damage_per_day", "ratio_084_100", "pcc_below_hot", "J")) >= 0.08, "($p\\ge0.08$ before correction)")
+add("life 19.0 vs 16.9, ten pairs, p=0.002", tl["life_years"]["n_a_higher"] == 10 and f"{tl['life_years']['p']:.3f}" == "0.002", "longer in all ten pairs, $p=0.002$")
+add("scaled 18.5 p=0.33; outlives unscaled p=0.03", f1(tc["life_years"]["b"]) == "18.5" and pf(tc["life_years"]["p"]) == "0.33" and pf(cl["life_years"]["p"]) == "0.03", "$18.5$ with the scaled one ($p=0.33$)")
+ld = N["life_droops"]
+add("droop lives 14.7, 17.7, 16.4", f1(ld["tuned"]) == "14.7" and f1(ld["soc"]) == "17.7" and f1(ld["standard"]) == "16.4", "$14.7$, $17.7$ and $16.4$ years")
+wsn = N["w_sens"]
+TS = N["tlw_sens"]["families"]
+add("TLW shapes: w(0) 1.09/2.17, levels 1.48/2.95, lives 17.9/24.3", f2(TS["TLW (1, 8, 5)"]["w0"]) == "1.09" and f2(TS["TLW (1, 2, 1)"]["w0"]) == "2.17" and f2(TS["TLW (1, 8, 5)"]["level"]) == "1.48" and f2(TS["TLW (1, 2, 1)"]["level"]) == "2.95" and f1(TS["TLW (1, 8, 5)"]["median"]["life_years"]) == "17.9" and f1(TS["TLW (1, 2, 1)"]["median"]["life_years"]) == "24.3" and all(TS[k]["n"] == 5 for k in TS), "with $w(0)=1.09$ and $2.17$ and mean training weights $1.48$ and $2.95$, lasted $17.9$ and $24.3$ years")
+add("25 policies, five levels 1-2.95: Spearman life 0.84 p<0.001, J -0.17 p=0.41", N["tlw_sens"]["spearman_level_life"]["n"] == 25 and f2(N["tlw_sens"]["spearman_level_life"]["rho"]) == "0.84" and N["tlw_sens"]["spearman_level_life"]["p"] < 0.001 and f2(N["tlw_sens"]["spearman_level_J"]["rho"]) == "-0.17" and pf(N["tlw_sens"]["spearman_level_J"]["p"]) == "0.41" and f2(TS["Linear"]["level"]) == "1.00", "(Spearman $\\rho=0.84$, $p<0.001$), whereas $J$ did not change ($\\rho=-0.17$, $p=0.41$)")
+ab = N["abl"]["No SOH"]
+add("no SOH: 33.1 vs 33.8, 20.5 vs 19.0, Holm p<=0.008, damage p>=0.11", f1(ab["J"]["without"]) == "33.1" and f1(ab["life_years"]["without"]) == "20.5" and max(ab["J"]["p_holm"], ab["life_years"]["p_holm"]) <= 0.008 and min(ab["damage_per_day"]["p_holm"], ab["ratio_084_100"]["p_holm"]) >= 0.11 - 0.005, "$p\\le0.008$")
+af = N["abl"]["No f"]
+add("no f: nothing significant, p>=0.09", min(af[k]["p"] for k in af) >= 0.09, "($p\\ge0.09$)")
+# --- fault injection
+sf = N["safety"]
+add("eps 1.01", f2(sf["eps"]) == "1.01", "$\\varepsilon=1.01$")
+add("vdir 0.965 = largest grid value with no flag on training or validation days", sf["vdir"] == 0.965 and all(g["train"]["flags"] + g["val"]["flags"] > 0 for g in S4b["directional"]["grid"] if g["vdir"] > 0.965) and all(g["train"]["flags"] + g["val"]["flags"] == 0 for g in S4b["directional"]["grid"] if g["vdir"] == 0.965), "$v_{\\mathrm{dir}}=0.965$~pu")
+add("no false alarm in 480 runs (both)", all(x["flags"] == 0 and x["runs"] == 480 for x in sf["false_alarm"].values()), "480 fault-free test runs")
+add("erratic 0.828 vs 0.942 with full layer; SOC window 205 min", f"{F['erratic output']['no safety layer']['vmin_window']:.3f}" == "0.828" and f"{F['erratic output']['filter + escalation']['vmin_window']:.3f}" == "0.942" and f0(F["none"]["no safety layer"]["soc_out_min"]) == "205", "$0.828$~pu in the fault window, against $0.942$~pu")
+add("stuck/NaN/sensor 100 % within 9 min; sensor always trips", all(G0[k]["rate"] == 100 and G0[k]["delay"] == [9.0, 9.0] for k in ("stuck output", "NaN output", "V-sensor stuck at 1.08 pu")) and G0["V-sensor stuck at 1.08 pu"]["trips"] == 2880, "within 9~min")
+add("without check 92.5 / 84.2", f1(G0["erratic output"]["rate"]) == "92.5" and f1(G0["sign inversion"]["rate"]) == "84.2", "$92.5\\,\\%$ of the erratic outputs and $84.2\\,\\%$")
+add("152 of 456 missed, 8 to 9.5, max 13", G0["sign inversion"]["harmful"] == 152 and G0["sign inversion"]["undetected"] == 456 and G0["sign inversion"]["extra_max"] == 13, "$152$ of the $456$")
+add("with check 94.3 / 93.4 (77 at 3 h); 4 harmful <= 7; erratic none", f1(G1["erratic output"]["rate"]) == "94.3" and G1["sign inversion"]["harmful"] == 4 and G1["sign inversion"]["extra_max"] == 7 and G1["erratic output"]["harmful"] == 0, "$4$ harmful misses")
+tuned = [F[k]["filter + escalation"]["pcc_below_day"] for k in ("stuck output", "erratic output", "NaN output", "sign inversion")]
+std = [FS[k]["filter + escalation"]["pcc_below_day"] for k in ("stuck output", "erratic output", "NaN output", "sign inversion")]
+# --- model / case
+mo = N["mpc"]
+add("MPC at most four solves", mo["n_solves_max"] == 4, "at most four solves")
+add("TLW w(0)=1.20, w(0.8)=2.48", f2(wsn[0]["w0"]) == "1.20" and f2(wsn[0]["w08"]) == "2.48", "$2.48$")
+
+add("E[D*] = 0.83 for (1, 5, 3)", wsn[0]["shape"] == [1.0, 5.0, 3.0] and f2(wsn[0]["E_Dstar"]) == "0.83", "$\\mathbb{E}[D^\\ast]=0.83$")
+lives = [v for k, v in N["life"].items() if k.startswith("R4")] + [ld["tuned"], ld["soc"], ld["standard"]]
+add("80 days move the SOH by < 0.003 (0.20 over the median life of every R4 policy family and droop)", max(80 * 0.20 / (365 * L) for L in lives) < 0.003, "move by less than $0.003$")
+# --- heterogeneous loads (robustness_r6.json, through paper_numbers_r6.json)
+RB = N["robustness"]; RS = N["robustness_safety"]
+RJ = json.load(open(os.path.join(OUT, "robustness_r6.json")))
+lv = RJ["levels"]
+GEN = open(os.path.join(HERE, "hetero_r5.py")).read()
+add("generator: AR 0.98, sd 5 %, two spikes 15-20 %, 15-60 min, six zones", lv["moderate"]["sigma"] == 0.05 and lv["moderate"]["lam"] == 2 and (lv["moderate"]["a"], lv["moderate"]["b"]) == (0.15, 0.2) and len(RJ["zones"]) == 6 and "0.98 * x[t - 1]" in GEN and "rng.integers(15, 61)" in GEN, "coefficient $0.98$, standard deviation $5\\,\\%$) and about two daily spikes of $15$--$20\\,\\%$ lasting $15$--$60$~min")
+add("strong: twice the deviation, 30-40 % spikes", lv["strong"]["sigma"] == 2 * lv["moderate"]["sigma"] and (lv["strong"]["a"], lv["strong"]["b"]) == (0.3, 0.4), "$30$--$40\\,\\%$ spikes")
+homJ = RB["homogeneous"]["median"]
+add("homogeneous medians reproduce Table II", f1(homJ["ANFIS (R4)"]) == "33.8" and f1(homJ["Droop (SOC-restoring)"]) == "33.7" and f1(homJ["Droop (tuned)"]) == "36.4" and RB["homogeneous"]["n_soc"] == 10 and RB["homogeneous"]["n_tuned"] == 10, "Without retraining")
+d = RB["moderate"]["delta_vs_homogeneous_median"]
+add("J rose by about 10 for every BESS controller", all(9.5 <= d[k] <= 10.5 for k in d if k != "No BESS"), "rose by about $10$ for every controller")
+mJ = RB["moderate"]["median"]
+add("moderate: ANFIS 43.9 below all tuned 46.6 p<0.001", f1(mJ["ANFIS (R4)"]) == "43.9" and f1(mJ["Droop (tuned)"]) == "46.6" and RB["moderate"]["anfis_below_all_tuned"] == 10 and RB["moderate"]["anfis_vs_tuned_p"] < 0.001, "($43.9$) still beat all tuned droops ($46.6$, $p<0.001$)")
+add("moderate: SOC droop 43.8 p=0.39", f1(mJ["Droop (SOC-restoring)"]) == "43.8" and pf(RB["moderate"]["anfis_vs_soc_p"]) == "0.39", "($43.8$, $p=0.39$)")
+sJ = RB["strong"]["median"]
+add("strong: SOC 75.3 beats ANFIS 76.2 p=0.02", f1(sJ["Droop (SOC-restoring)"]) == "75.3" and f1(sJ["ANFIS (R4)"]) == "76.2" and sJ["Droop (SOC-restoring)"] < sJ["ANFIS (R4)"] and pf(RB["strong"]["anfis_vs_soc_p"]) == "0.02", "($75.3$ against $76.2$, $p=0.02$)")
+fa = [RJ["results"][l]["false_alarm"] for l in ("moderate", "strong")]
+add("at most seven flags in 480 runs, no fallback", max(x["flags"] for x in fa) == 7 and all(x["runs"] == 480 and x["fallbacks"] == 0 for x in fa), "at most seven flags in 480 fault-free runs, none leading to a fallback")
+add("sign inversions 93.6 and 94.2", f1(RS["moderate"]["sign_rate"]) == "93.6" and f1(RS["strong"]["sign_rate"]) == "94.2", "$93.6$ and $94.2\\,\\%$")
+
+# --- R6: constants and bounds restored in Section VII
+import model2 as _m2, droop_tune as _dt
+from anfis import ANFISSpec as _AS
+P = _m2.P
+add("constants beta, T_set, gamma, k_T, T_max, k_C, C_ref, Ea/kB, T_ref", (P["loss_l1"], P["loss_l2"], P["T_set"], P["gamma_T"], P["k_T"], P["T_max_cell"], P["k_C"], P["C_ref"], P["Ea_over_kB"], P["T_ref"]) == (0.01, 0.01, 25.0, 0.3, 4.0, 45.0, 0.3, 0.25, 5800.0, 298.15),
+    "$\\beta_1=\\beta_2=0.01$, $T_{\\mathrm{set}}=25\\,^{\\circ}$C, $\\gamma=0.3$, $k_T=4\\,^{\\circ}$C, $T_{\\max}=45\\,^{\\circ}$C, $k_C=0.3$, $C_{\\mathrm{ref}}=0.25$, $E_a/k_B=5\\,800$~K and $T_{\\mathrm{ref}}=298.15$~K")
+add("droop bounds", list(_dt.LO) == [0.93, 0.01, 0.0, 0.92, 0.01, 0.0, 0.95, 0.005, 0.0, 0.05] and list(_dt.HI) == [1.02, 0.10, 1.0, 1.00, 0.10, 1.0, 1.03, 0.06, 1.0, 1.0],
+    "$V_q\\in[0.93,1.02]$, $V_d\\in[0.92,1]$, $V_c\\in[0.95,1.03]$, $\\Delta_q,\\Delta_d\\in[0.01,0.1]$, $\\Delta_c\\in[0.005,0.06]$, $q_m,p_d,p_c\\in[0,1]$ and $\\alpha_D\\in[0.05,1]$")
+add("SOC-droop bounds", list(_dt.LO_SOC[-3:]) == [0.0, 12.0, 0.93] and list(_dt.HI_SOC[-3:]) == [1.0, 23.5, 1.02], "$k_s\\in[0,1]$, $h_r\\in[12,23.5]$~h and $V_r\\in[0.93,1.02]$")
+_sp = _AS(R=12); _n = 12 * 5
+add("ANFIS bounds", (_sp.lo[0], _sp.hi[0], _sp.lo[_n], _sp.hi[_n], _sp.lo[2 * _n], _sp.hi[2 * _n], _sp.lo[-1], _sp.hi[-1]) == (-0.2, 1.2, 0.05, 1.0, 1.0, 4.0, -2.0, 2.0),
+    "$c\\in[-0.2,1.2]$, $a\\in[0.05,1]$, $b\\in[1,4]$ and $p\\in[-2,2]$")
+_mp = open(os.path.join(HERE, "mpc.py")).read()
+add("MPC stopping criteria 5 % and 1e-3 pu", "abs(nd / delta - 1.0) > 0.05" in _mp and "violated knots exceeds 1e-3 pu" in _mp and "max_iter=3" in _mp, "changes by less than $5\\,\\%$ and the voltage error on violated knots is below $10^{-3}$~pu")
+
+bad = 0
+for claim, ok, s in C:
+    found = s in TXT
+    st_ = "ok " if (ok and found) else "FAIL"
+    if not (ok and found):
+        bad += 1
+    print(f"{st_} {claim}" + ("" if found else f"   [text not found: {s}]"))
+print(f"\n{len(C) - bad}/{len(C)} checks passed")
+sys.exit(1 if bad else 0)

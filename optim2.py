@@ -144,10 +144,10 @@ def mpa(fit, lo, hi, n=30, budget=3000, seed=0, P_=0.5, FADs=0.2, log=None, val=
 
 
 def pso(fit, lo, hi, n=30, budget=3000, seed=0, w=0.72, c1=1.49, c2=1.49, log=None,
-        val=None, val_every=10, state=None, ckpt_path=None, ckpt_every=10, _stop_it=None, init=None):
+        val=None, val_every=10, state=None, ckpt_path=None, ckpt_every=10, _stop_it=None, init=None, vfrac=0.2):
     D = lo.size
     V = _Val(val, val_every)
-    vmax = 0.2 * (hi - lo)
+    vmax = vfrac * (hi - lo)                  # R7: velocity limit as a fraction of the range (default 20 %)
     ck = _load(ckpt_path)
     if ck is not None:
         state = ck

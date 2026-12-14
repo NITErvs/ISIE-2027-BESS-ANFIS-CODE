@@ -3,10 +3,12 @@ message: "If you use this code, please cite it as below."
 title: "Degradation-aware neuro-fuzzy voltage support by battery storage: code and results"
 type: software
 authors:
-  - family-names: "SURNAME"
+  - family-names: "Quintanilla"
     given-names: "Diego"
-    affiliation: "AFFILIATION"
+    affiliation: "Universidad Tecnológica de Panamá"
 license: MIT
-version: "R2"
-date-released: "2026-12-15"
-repository-code: "https://github.com/USER/REPOSITORY"
+version: "1.6.0"
+doi: "10.5281/zenodo.24764730"
+date-released: "2026-12-14"
+repository-code: "https://github.com/NITErvs/ISIE-2027-BESS-ANFIS-CODE"
+url: "https://doi.org/10.5281/zenodo.24764730"

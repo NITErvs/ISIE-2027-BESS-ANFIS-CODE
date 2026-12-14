@@ -1,0 +1,112 @@
+[
+ {
+  "type": "train",
+  "tag": "warmf40kg",
+  "alg": "PSO",
+  "seed": 1,
+  "budget": 40000,
+  "init": "warm",
+  "alpha_out": 0.34,
+  "gain_cap": 4.0,
+  "w_gain": 10.0
+ },
+ {
+  "type": "train",
+  "tag": "warmf40kg",
+  "alg": "PSO",
+  "seed": 2,
+  "budget": 40000,
+  "init": "warm",
+  "alpha_out": 0.34,
+  "gain_cap": 4.0,
+  "w_gain": 10.0
+ },
+ {
+  "type": "train",
+  "tag": "warmf40kg",
+  "alg": "PSO",
+  "seed": 3,
+  "budget": 40000,
+  "init": "warm",
+  "alpha_out": 0.34,
+  "gain_cap": 4.0,
+  "w_gain": 10.0
+ },
+ {
+  "type": "train",
+  "tag": "warmf40kg",
+  "alg": "PSO",
+  "seed": 4,
+  "budget": 40000,
+  "init": "warm",
+  "alpha_out": 0.34,
+  "gain_cap": 4.0,
+  "w_gain": 10.0
+ },
+ {
+  "type": "train",
+  "tag": "warmf40kg",
+  "alg": "PSO",
+  "seed": 5,
+  "budget": 40000,
+  "init": "warm",
+  "alpha_out": 0.34,
+  "gain_cap": 4.0,
+  "w_gain": 10.0
+ },
+ {
+  "type": "train",
+  "tag": "warmf40kg",
+  "alg": "PSO",
+  "seed": 6,
+  "budget": 40000,
+  "init": "warm",
+  "alpha_out": 0.34,
+  "gain_cap": 4.0,
+  "w_gain": 10.0
+ },
+ {
+  "type": "train",
+  "tag": "warmf40kg",
+  "alg": "PSO",
+  "seed": 7,
+  "budget": 40000,
+  "init": "warm",
+  "alpha_out": 0.34,
+  "gain_cap": 4.0,
+  "w_gain": 10.0
+ },
+ {
+  "type": "train",
+  "tag": "warmf40kg",
+  "alg": "PSO",
+  "seed": 8,
+  "budget": 40000,
+  "init": "warm",
+  "alpha_out": 0.34,
+  "gain_cap": 4.0,
+  "w_gain": 10.0
+ },
+ {
+  "type": "train",
+  "tag": "warmf40kg",
+  "alg": "PSO",
+  "seed": 9,
+  "budget": 40000,
+  "init": "warm",
+  "alpha_out": 0.34,
+  "gain_cap": 4.0,
+  "w_gain": 10.0
+ },
+ {
+  "type": "train",
+  "tag": "warmf40kg",
+  "alg": "PSO",
+  "seed": 10,
+  "budget": 40000,
+  "init": "warm",
+  "alpha_out": 0.34,
+  "gain_cap": 4.0,
+  "w_gain": 10.0
+ }
+]

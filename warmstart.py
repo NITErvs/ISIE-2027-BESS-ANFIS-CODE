@@ -19,11 +19,14 @@ from anfis import ANFISSpec, N_IN
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "results")
 SPEC = ANFISSpec(R=12)
+R3_DROOP_SEEDS = range(1, 6)        # the tuned droop of the paper is the best of these five
 
 
 def tuned_droop():
     best = None
     for f in sorted(glob.glob(os.path.join(OUT, "droop_s*.npz"))):
+        if R3_DROOP_SEEDS and not any(f.endswith(f"droop_s{s}.npz") for s in R3_DROOP_SEEDS):
+            continue                       # R6: start and fallback stay the R3 choice when seeds 6-10 exist
         d = np.load(f)
         if best is None or float(d["fsel"]) < best[0]:
             best = (float(d["fsel"]), d["sel"].copy(), os.path.basename(f))

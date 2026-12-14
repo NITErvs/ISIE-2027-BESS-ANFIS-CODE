@@ -3,7 +3,10 @@ Compiled closed-loop simulator, version 2 (numba). Single source of truth for ev
 result of the R2 study: training fitness, evaluation, fault injection, baselines.
 
 Plant: IEEE 33-bus feeder (net33.py) with an exact AC power flow (backward/forward
-sweep) at every 1-min step; BESS at bus PCC. All loads follow one multiplier mult[s, t].
+sweep) at every 1-min step; BESS at bus PCC. All loads follow one multiplier mult[s, t]; an optional
+per-bus factor hb[s, t, i] (v1.3.0, robustness test) multiplies it, and hb of shape (1, 1, 1) means none. An
+optional factor qr[s, t] (v1.5.2, measured-load test) multiplies the reactive loads only, to give them a measured
+power factor; qr of shape (1, 1) means none, and then every result is bit-identical to v1.5.1.
 
 Controller types: 0 = no BESS, 1 = parametrised droop (dp), 2 = ANFIS,
 3 = schedule replay (schP, schQ as raw set-points, e.g. from an MPC).
@@ -23,14 +26,15 @@ from net33 import bfs, branch_losses
 # ---------------------------------------------------------------- parameter indices
 (I_DT, I_VS, I_VMIN, I_VMAX, I_E, I_S, I_ETAC, I_ETAD, I_SOCMIN, I_SOCMAX, I_SOC0,
  I_RHOP, I_RHOQ, I_KT, I_TMAX, I_NREF, I_DODREF, I_KD, I_KC, I_CREF, I_EAK, I_TREF,
- I_TSET, I_GAMT, I_VSC, I_EPS, I_WIN, I_N1, I_DVS, I_L1, I_L2, I_TOL, I_ITMAX) = range(33)
-NPRM = 33
+ I_TSET, I_GAMT, I_VSC, I_EPS, I_WIN, I_N1, I_DVS, I_L1, I_L2, I_TOL, I_ITMAX,
+ I_ALO, I_PREQ, I_PLM, I_PDIR, I_VDIR, I_GCAP, I_GSP, I_GSQ, I_WG) = range(42)
+NPRM = 42
 
 # ---------------------------------------------------------------- result fields
 (R_JV, R_JVPCC, R_FD, R_SOCT, R_DELTA, R_MBPCC, R_MBLW, R_MBANY, R_MAANY, R_VMINPCC,
  R_VMINF, R_VMAXF, R_EP, R_EQ, R_LOSSF, R_LOSSI, R_NFLAG, R_TFB, R_TTRIP, R_SOCMIN,
- R_SOCMAX, R_NRAMP, R_NCAP, R_NSOC, R_NBAD, R_MAXDIST) = range(26)
-NRES = 26
+ R_SOCMAX, R_NRAMP, R_NCAP, R_NSOC, R_NBAD, R_MAXDIST, R_GPEN) = range(27)
+NRES = 27
 
 # standard droop (IEEE 1547-type curves of the v1 paper) and parameter layout of dp
 DP_STD = np.array([0.98, 0.06, 0.44, 0.97, 0.05, 1.0, 0.975, 0.02, 0.5, 0.3])
@@ -55,6 +59,20 @@ def make_prm(P, esc=None):
     prm[I_DVS] = esc.get("dvs", 0.03)
     prm[I_L1] = P["loss_l1"]; prm[I_L2] = P["loss_l2"]
     prm[I_TOL] = P["pf_tol"]; prm[I_ITMAX] = P["pf_itmax"]
+    # R3 (D34): first-order filter on the ANFIS outputs (1 = none; used at evaluation, not in training)
+    prm[I_ALO] = esc.get("alpha_out", 1.0)
+    # R3 (D35): plausibility judged on the requested set-point (1) or on the applied one (0, R2),
+    # with a margin beyond the voltage band (R2: 0.01 pu)
+    prm[I_PREQ] = esc.get("plaus_req", 1.0)
+    prm[I_PLM] = esc.get("plaus_margin", 0.0)
+    # R4 (D41): directional check. In every mode, compare the request with what the fallback droop
+    # would do at the measured V: absorbing > 0.1*Smax while V < vdir and the droop would inject.
+    prm[I_PDIR] = esc.get("pdir", 0.0)      # 0 = off (R3), 1 = on
+    prm[I_VDIR] = esc.get("vdir", 0.98)
+    # R7: penalty on the visited loop gain G = -(S_P dP*/dV + S_Q dQ*/dV) above a cap (0 = off, the default)
+    prm[I_GCAP] = esc.get("gain_cap", 0.0)
+    prm[I_GSP] = esc.get("gain_sp", 0.0); prm[I_GSQ] = esc.get("gain_sq", 0.0)
+    prm[I_WG] = esc.get("w_gain", 0.0)
     return prm
 
 
@@ -74,6 +92,19 @@ def droop_p(V, S, dp):
     Pd = dp[5] * S * clip01((dp[3] - V) / dp[4])
     Pc = -dp[8] * S * clip01((V - dp[6]) / dp[7])
     return Pd + Pc, Q
+
+
+@njit(cache=True)
+def droop_soc(V, soc, hour, S, dp, soc0):
+    """R3 (D37): optional SOC-restoring term of the 13-parameter droop,
+    k_s S sat((SOC - SOC0)/0.4) from hour h_r on, when V > V_r (0.01-pu ramp).
+    dp[10] = k_s, dp[11] = h_r (h), dp[12] = V_r (pu). Zero for the 10-parameter droop."""
+    if dp.shape[0] < 13:
+        return 0.0
+    if hour < dp[11]:
+        return 0.0
+    e = min(max((soc - soc0) / 0.4, -1.0), 1.0)
+    return dp[10] * S * e * clip01((V - dp[12]) / 0.01)
 
 
 @njit(cache=True)
@@ -182,7 +213,7 @@ def lcg(state):
 
 # ---------------------------------------------------------------- kernel
 @njit(parallel=True, cache=True)
-def run(ctrl, c, a, b, p, mask, dp, dpf, schP, schQ, mult, Ta, fq, SOHv,
+def run(ctrl, c, a, b, p, mask, dp, dpf, schP, schQ, mult, hb, qr, Ta, fq, SOHv,
         P0, Q0, LW, parent, order, RL, XL, pcc, prm,
         use_filter, esc_on, f_type, f_t0, f_len, rec, res, rV, rVf, rP, rQ, rS, rM):
     M = c.shape[0] if ctrl == 2 else 1
@@ -212,8 +243,9 @@ def run(ctrl, c, a, b, p, mask, dp, dpf, schP, schQ, mult, Ta, fq, SOHv,
         Ql = np.empty(NB)
         for i in range(NB):
             Vc[i] = prm[I_VS] + 0j
-            Pl[i] = P0[i] * mult[j, 0]
-            Ql[i] = Q0[i] * mult[j, 0]
+            hf = hb[j, 0, i] if hb.shape[0] > 1 else 1.0
+            Pl[i] = P0[i] * mult[j, 0] * hf
+            Ql[i] = Q0[i] * mult[j, 0] * hf * (qr[j, 0] if qr.shape[0] > 1 else 1.0)
         nbad = 0.0
         if bfs(Pl, Ql, Vc, Jc, parent, order, RL, XL, tol, itmax) >= itmax:
             nbad += 1.0
@@ -231,12 +263,16 @@ def run(ctrl, c, a, b, p, mask, dp, dpf, schP, schQ, mult, Ta, fq, SOHv,
         nflag = 0.0; nramp = 0.0; ncap = 0.0; nsoc = 0.0
         maxd = 0.0
         tfb = -1.0; ttrip = -1.0
+        gpen = 0.0                    # R7: accumulated squared excess of the loop gain over its cap
+        ngp = 0.0                     # R7: number of steps at which the gain was evaluated (every 5 min)
         mode = 0                      # 0 normal, 1 fallback, 2 tripped
         buf = np.zeros(W)
         bsum = 0.0
         x = np.empty(5)
         Pf = 0.0                      # droop low-pass states
         Qf = 0.0
+        Pa = 0.0                      # ANFIS output-filter states (D34)
+        Qa = 0.0
         st = (12345 + 7919 * k) % 2147483648
         for t in range(T):
             Tc = prm[I_TSET] + prm[I_GAMT] * (Ta[j, t] - prm[I_TSET]) + prm[I_KT] * np.sqrt(Pp * Pp + Qp * Qp) / Smax
@@ -248,11 +284,13 @@ def run(ctrl, c, a, b, p, mask, dp, dpf, schP, schQ, mult, Ta, fq, SOHv,
                 Pr = 0.0; Qr = 0.0
             elif mode == 1:
                 Pd_, Qd_ = droop_p(Vm, Smax, dpf)
+                Pd_ += droop_soc(Vm, soc, t / 60.0, Smax, dpf, prm[I_SOC0])
                 Pf += dpf[9] * (Pd_ - Pf)
                 Qf += dpf[9] * (Qd_ - Qf)
                 Pr = Pf; Qr = Qf
             elif ctrl == 1:
                 Pd_, Qd_ = droop_p(Vm, Smax, dp)
+                Pd_ += droop_soc(Vm, soc, t / 60.0, Smax, dp, prm[I_SOC0])
                 Pf += dp[9] * (Pd_ - Pf)
                 Qf += dp[9] * (Qd_ - Qf)
                 Pr = Pf; Qr = Qf
@@ -268,7 +306,22 @@ def run(ctrl, c, a, b, p, mask, dp, dpf, schP, schQ, mult, Ta, fq, SOHv,
                     if mask[i] == 0.0:
                         x[i] = 0.5
                 y0, y1 = anfis_eval(c, a, b, p, m, x, R, n)
+                if prm[I_GCAP] > 0.0 and mask[1] != 0.0 and t % 5 == 0:   # R7: loop gain at the visited state
+                    x1 = x[1]
+                    x[1] = x1 + 1e-4
+                    yp0, yp1 = anfis_eval(c, a, b, p, m, x, R, n)
+                    x[1] = x1 - 1e-4
+                    ym0, ym1 = anfis_eval(c, a, b, p, m, x, R, n)
+                    x[1] = x1
+                    g_ = -(prm[I_GSP] * (yp0 - ym0) + prm[I_GSQ] * (yp1 - ym1)) / 2e-4 * Smax / 0.20
+                    ngp += 1.0
+                    if g_ > prm[I_GCAP]:
+                        gpen += (g_ - prm[I_GCAP]) ** 2
                 Pr = Smax * y0; Qr = Smax * y1
+                if prm[I_ALO] < 1.0:          # D34: same first-order form as the droop's filter
+                    Pa += prm[I_ALO] * (Pr - Pa)
+                    Qa += prm[I_ALO] * (Qr - Qa)
+                    Pr = Pa; Qr = Qa
                 if f_type > 0 and f_type < 5 and t >= f_t0 and t < f_t0 + f_len:
                     if f_type == 1:
                         Pr = 2.0 * Smax; Qr = -2.0 * Smax
@@ -299,8 +352,18 @@ def run(ctrl, c, a, b, p, mask, dp, dpf, schP, schQ, mult, Ta, fq, SOHv,
                 dist = 10.0
             if mode == 0 and dist > maxd:
                 maxd = dist
-            plaus = ((Vm < vmn - 0.01) and (Pb < -0.1 * Smax or Qb < -0.1 * Smax)) or \
-                    ((Vm > vmx + 0.01) and (Pb > 0.1 * Smax or Qb > 0.1 * Smax))
+            if prm[I_PREQ] > 0.5:                     # D35: the request (under fallback: the droop's)
+                Pj = Pr; Qj = Qr
+            else:                                     # R2: the applied set-point
+                Pj = Pb; Qj = Qb
+            mg = prm[I_PLM]
+            plaus = ((Vm < vmn - mg) and (Pj < -0.1 * Smax or Qj < -0.1 * Smax)) or \
+                    ((Vm > vmx + mg) and (Pj > 0.1 * Smax or Qj > 0.1 * Smax))
+            if prm[I_PDIR] > 0.5 and Vm < prm[I_VDIR]:
+                Pd2, Qd2 = droop_p(Vm, Smax, dpf)
+                Pd2 += droop_soc(Vm, soc, t / 60.0, Smax, dpf, prm[I_SOC0])
+                if (Pj < -0.1 * Smax and Pd2 > 0.0) or (Qj < -0.1 * Smax and Qd2 > 0.0):
+                    plaus = True
             disagree = abs(Vm - V) > prm[I_DVS]          # redundant sensor reads true V
             flag = 1.0 if (dist > prm[I_EPS] or plaus or disagree) else 0.0
             if mode < 2:
@@ -337,8 +400,9 @@ def run(ctrl, c, a, b, p, mask, dp, dpf, schP, schQ, mult, Ta, fq, SOHv,
             Sap = np.sqrt(Pb * Pb + Qb * Qb)
             pinv = prm[I_L1] * Sap + prm[I_L2] * Sap * Sap / Smax
             for i in range(NB):
-                Pl[i] = P0[i] * mult[j, t]
-                Ql[i] = Q0[i] * mult[j, t]
+                hf = hb[j, t, i] if hb.shape[0] > 1 else 1.0
+                Pl[i] = P0[i] * mult[j, t] * hf
+                Ql[i] = Q0[i] * mult[j, t] * hf * (qr[j, t] if qr.shape[0] > 1 else 1.0)
             Pl[pcc] -= Pb - pinv
             Ql[pcc] -= Qb
             if bfs(Pl, Ql, Vc, Jc, parent, order, RL, XL, tol, itmax) >= itmax:
@@ -419,3 +483,4 @@ def run(ctrl, c, a, b, p, mask, dp, dpf, schP, schQ, mult, Ta, fq, SOHv,
         res[m, j, R_NSOC] = nsoc
         res[m, j, R_NBAD] = nbad
         res[m, j, R_MAXDIST] = maxd
+        res[m, j, R_GPEN] = gpen / ngp if ngp > 0.0 else 0.0

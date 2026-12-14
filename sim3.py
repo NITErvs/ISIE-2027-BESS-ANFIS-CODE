@@ -21,6 +21,10 @@ def unpack(spec, theta):
             np.ascontiguousarray(b), np.ascontiguousarray(p))
 
 
+_NOHB = np.ones((1, 1, 1))   # no per-bus heterogeneity (default; v1.3.0 robustness test passes sc['hb'])
+_NOQR = np.ones((1, 1))      # no reactive-load factor (default; v1.5.2 measured-load test passes sc['qr'])
+
+
 def _run(ct, sc, c, a, b, p, mask, dp, dpf, schP, schQ, prm, use_filter, esc_on, fault, rec):
     M = c.shape[0] if ct == 2 else 1
     S_, T = sc["mult"].shape
@@ -30,7 +34,9 @@ def _run(ct, sc, c, a, b, p, mask, dp, dpf, schP, schQ, prm, use_filter, esc_on,
     else:
         rec_arr = [np.zeros((1, 1, 1)) for _ in range(6)]
     fs.run(ct, c, a, b, p, mask, dp, dpf, schP, schQ,
-           np.ascontiguousarray(sc["mult"]), np.ascontiguousarray(sc["Tamb"]),
+           np.ascontiguousarray(sc["mult"]), np.ascontiguousarray(sc.get("hb", _NOHB), dtype=float),
+           np.ascontiguousarray(sc.get("qr", _NOQR), dtype=float),
+           np.ascontiguousarray(sc["Tamb"]),
            np.ascontiguousarray(sc["f"]), np.ascontiguousarray(sc["SOH"], dtype=float),
            nw.P0, nw.Q0, nw.LW, nw.PARENT, nw.ORDER, nw.RL, nw.XL, nw.PCC, prm,
            bool(use_filter), bool(esc_on), int(fault[0]), int(fault[1]), int(fault[2]),
@@ -79,16 +85,26 @@ def evaluate(ctrl, sc, spec=None, theta=None, dp=None, sched=None, cost_mode="tl
     Jf = res[:, :, fs.R_FD]
     JE = (res[:, :, fs.R_SOCT] - P["SOC0"]) ** 2
     J = W["V"] * JV + W["d"] * Jd + W["f"] * Jf + W["E"] * JE
+    if prm[fs.I_GCAP] > 0.0:                     # R7: training-only penalty on the loop gain above its cap
+        J = J + prm[fs.I_WG] * res[:, :, fs.R_GPEN]
     out = dict(J=J, JV=JV, Jd=Jd, Jf=Jf, JE=JE, cost=cost, closs=closs, delta=delta, res=res)
     if rec:
         out.update(V=ra[0], Vf=ra[1], Pb=ra[2], Qb=ra[3], SOC=ra[4], mode=ra[5])
     return out
 
 
-def fitness_fn(spec, sc, cost_mode="tlw_mrl", mask=None):
+def fitness_fn(spec, sc, cost_mode="tlw_mrl", mask=None, alpha_out=1.0, gain_cap=0.0, w_gain=0.0):
+    """alpha_out < 1 puts the D34 output filter inside the loop (R4); 1 = v1.1.0 training.
+    R7: gain_cap > 0 adds w_gain * mean_t max(0, G_t - gain_cap)^2, G_t = -(S_P dP*/dV + S_Q dQ*/dV) at the visited
+    state with the base-load sensitivities of the PCC (the quantity bounded by the small-signal condition)."""
     baseline_losses(sc)
+    esc = None if alpha_out == 1.0 else dict(ESC, alpha_out=alpha_out)
+    if gain_cap > 0.0:
+        lin = nw.linearize(1.0)
+        esc = dict(esc or ESC, gain_cap=gain_cap, w_gain=w_gain,
+                   gain_sp=float(lin["dVdP"][nw.PCC]), gain_sq=float(lin["dVdQ"][nw.PCC]))
     def fit(theta):
-        return evaluate("anfis", sc, spec, theta, cost_mode=cost_mode, mask=mask)["J"].mean(axis=1)
+        return evaluate("anfis", sc, spec, theta, cost_mode=cost_mode, mask=mask, esc=esc)["J"].mean(axis=1)
     return fit
 
 
