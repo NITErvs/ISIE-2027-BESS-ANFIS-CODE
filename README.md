@@ -1,10 +1,11 @@
 # Degradation-aware neuro-fuzzy voltage support by battery storage — code and results
 
-Code, trained policies and result files for the paper *Neuro-Fuzzy and Droop Voltage Support by
-Battery Storage on Weak Radial Feeders with Lifetime-Based Degradation Pricing and a Layered
-Fail-Safe* (submitted to IEEE ISIE 2027; earlier title: *Degradation-Aware Neuro-Fuzzy Voltage
-Support by Battery Storage on Weak Radial Feeders with a Bounded-Lifetime Cost and a Layered
-Fail-Safe*). Everything in the paper's tables and figures can be
+Code, trained policies and result files for the paper *When Does a Neuro-Fuzzy Policy Pay Off? Droop
+and ANFIS Voltage Support by Batteries on Weak Radial Feeders, with Lifetime-Based Degradation Pricing
+and a Layered Fail-Safe* (submitted to IEEE ISIE 2027; earlier titles: *Neuro-Fuzzy and Droop Voltage
+Support by Battery Storage on Weak Radial Feeders with Lifetime-Based Degradation Pricing and a Layered
+Fail-Safe* and *Degradation-Aware Neuro-Fuzzy Voltage Support by Battery Storage on Weak Radial Feeders
+with a Bounded-Lifetime Cost and a Layered Fail-Safe*). Everything in the paper's tables and figures can be
 regenerated from this repository.
 
 ## What is modelled
